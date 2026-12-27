@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+B+1xTGvJTmfkcJUyq5m6mb7Z4fZqXv4jMQ/E8mPbX4='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hj4L8JW5MCzfytnyeoKvvuJ0Cxr9AE8RdaQKoExc6yQ='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
 <style>
 :root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary,#add{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}#add{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:max(20px,calc((100vw - 830px)/2));border-radius:50%;height:56px;width:56px;font-size:32px;line-height:1;box-shadow:0 5px 18px #163e2328}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
 select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white;color:inherit}.branches button,.types button{font-size:14px;padding:5px 10px}.branches{padding:8px 0;border-bottom:1px solid var(--line)}.types{justify-content:flex-end}.classification{color:var(--green)}@media(max-width:560px){.categories button{flex:0 0 auto;min-height:40px}.branches button{flex:0 0 auto}.types button{flex:0 0 auto}}
+#cardEditor textarea{min-height:85px}#cardEditor .actions{position:sticky;bottom:0;background:white;padding:10px 0}#cardTemplates section{border-top:1px solid var(--line);margin-top:12px}.card details details{margin-top:16px}
 </style></head><body>
 <main id="gate"><form id="unlock" class="lockbox"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
 <h1>私人知识库</h1><p class="muted">解锁后查看卡片和随手记。</p><label for="token">GitHub 私人访问令牌</label><input id="token" required type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fine-grained token">
@@ -10,14 +11,14 @@ select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;pa
 <button class="primary" id="enter">解锁进入</button><small>令牌保存在此浏览器。请仅授权私有数据仓库的 Contents 读写权限。</small><p id="gateError" role="alert" class="error"></p><button type="button" id="forget" hidden>清除本地密钥</button></form></main>
 <main id="desk" class="wrap" hidden><header class="bar"><h1>个人知识库</h1><div><button id="sync">刷新同步</button> <button id="lock">锁定 / 清除本地密钥</button></div></header>
 <p id="syncState" class="meta" role="status"></p><input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索"><nav id="categories" class="filters categories" aria-label="一级分类"></nav><nav id="branches" class="filters branches" aria-label="二级分支" hidden></nav><nav id="tabs" class="filters types" aria-label="内容类型"></nav><p id="count" class="meta"></p><p id="failure" role="alert" hidden></p><section id="feed"></section><button id="add" aria-label="新增随手记">＋</button></main>
-<dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><dialog id="cardEditor"><form id="cardEntry"><h2>编辑卡片</h2><label for="cardTitle">标题</label><input id="cardTitle" required><label for="cardCategory">一级大类</label><select id="cardCategory"></select><div id="cardSubField" hidden><label for="cardSubCategory">二级分支（可选）</label><select id="cardSubCategory"></select></div><label for="cardMemory">一句话记忆提示</label><textarea id="cardMemory"></textarea><label for="cardDo">推荐做法（每行一条）</label><textarea id="cardDo"></textarea><label for="cardDont">避免事项（每行一条）</label><textarea id="cardDont"></textarea><div id="cardTemplates"></div><label for="cardNote">备注（可选）</label><textarea id="cardNote"></textarea><p id="cardError" role="alert" class="error"></p><div class="actions"><button type="button" id="cardCancel">取消</button><button class="primary">保存卡片</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const key="kb.private.session.v1";
 const taxonomy={"视频创作学习":["选题与需求","标题与封面","文案与开头","剪辑与动画","运营与复盘"],"视频创作模板":["标题封面模板","开头互动句式","脚本分镜骨架","发布复盘清单"],"AI学习":["提示词与协作","工具与工作流","踩坑与边界"],"软件设计":["产品思路","界面与交互","协作与规范"]};
 const categoryNames=["全部",...Object.keys(taxonomy),"待整理"];
-let session=null,cards=[],notes=[],tab="全部",category="全部",subCategory="",editing=null,pending=[],busy=false,timer;
+let session=null,cards=[],notes=[],tab="全部",category="全部",subCategory="",editing=null,pending=[],pendingCards=[],cardEditing=null,busy=false,timer;
 const cacheKey="kb.private.cache.v2";
 const el=(name,text,cls)=>{const n=document.createElement(name);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 function btn(text,fn,cls){const n=el("button",text,cls);n.type="button";n.onclick=fn;return n;}
@@ -47,8 +48,9 @@ async function readFile(s,type){
  return {doc,sha:file.sha};
 }
 function scope(s){return [s.owner,s.repo,s.branch].join("/");}
-function store(c,n,q){localStorage.setItem(cacheKey,JSON.stringify({scope:scope(session),cards:c,notes:n,pending:q}));cards=c;notes=n;pending=q;}
-function status(message){$("sync").textContent=pending.length?"待同步 ("+pending.length+")":"刷新同步";$("sync").classList.toggle("primary",pending.length>0);$("syncState").textContent=message;}
+function store(c,n,q,p=pendingCards){localStorage.setItem(cacheKey,JSON.stringify({scope:scope(session),cards:c,notes:n,pending:q,pendingCards:p}));cards=c;notes=n;pending=q;pendingCards=p;}
+function pendingCount(){return pending.length+new Set(pendingCards.map(op=>op.id)).size;}
+function status(message){$("sync").textContent=pendingCount()?"待同步 ("+pendingCount()+")":"刷新同步";$("sync").classList.toggle("primary",pendingCount()>0);$("syncState").textContent=message;}
 function timestamp(n){const t=Date.parse(n.updatedAt);return Number.isFinite(t)?t:0;}
 function apply(rows,ops){const map=new Map(rows.map(n=>[n.id,n]));for(const op of ops){const current=map.get(op.id);if(!current||timestamp(op)>timestamp(current)||timestamp(op)===timestamp(current)&&(op.deleted&&!current.deleted||!!op.deleted===!!current.deleted&&JSON.stringify(op)>JSON.stringify(current)))map.set(op.id,op);}return [...map.values()].sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")));}
 function enter(){ $("token").value="";$("gate").hidden=true;$("desk").hidden=false;render();status("离线模式 · 本地缓存");}
@@ -56,15 +58,15 @@ async function unlock(e){e?.preventDefault();if(busy)return;$("gateError").textC
  const s={owner:$("owner").value.trim(),repo:$("repo").value.trim(),branch:$("branch").value.trim(),token:$("token").value.trim(),controller:new AbortController()};session=s;
  try{
  const cached=JSON.parse(localStorage.getItem(cacheKey)||"null"),saved=JSON.parse(localStorage.getItem(key)||"null");
- if(cached&&cached.scope===scope(s)&&saved?.token===s.token&&Array.isArray(cached.cards)&&Array.isArray(cached.notes)&&Array.isArray(cached.pending)){cards=cached.cards;notes=cached.notes;pending=cached.pending;enter();void refresh();return;}
+ if(cached&&cached.scope===scope(s)&&saved?.token===s.token&&Array.isArray(cached.cards)&&Array.isArray(cached.notes)&&Array.isArray(cached.pending)){cards=cached.cards;notes=cached.notes;pending=cached.pending;pendingCards=Array.isArray(cached.pendingCards)?cached.pendingCards:[];enter();void refresh();return;}
  setBusy(true);await privateOnly(s);const [c,n]=await Promise.all([readFile(s,"cards"),readFile(s,"notes")]);if(session!==s)return;
- const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[]);enter();setBusy(false);status("已同步云端");
+ const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[],[]);enter();setBusy(false);status("已同步云端");
  }catch(e){if(session===s){$("gateError").textContent=e.message;session=null;}}finally{if(session===s&&$("desk").hidden||!session)setBusy(false);}
 }
 function lock(){
- if(pending.length&&!confirm("还有未同步的修改。清除本机密钥并放弃这些本地修改？"))return;
- session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];tab="全部";category="全部";subCategory="";setBusy(false);
- $("entry").reset();$("editor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
+ if(pendingCount()&&!confirm("还有未同步的修改。清除本机密钥并放弃这些本地修改？"))return;
+ session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;tab="全部";category="全部";subCategory="";setBusy(false);
+ $("entry").reset();$("editor").close();clearCardEditor();$("cardEditor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
  for(const id of ["feed","categories","branches","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
 }
 async function refresh(){
@@ -76,12 +78,43 @@ async function refresh(){
  const batch=[...pending],merged=apply(doc.notes,batch);
  if(batch.length){try{await api(s,"/contents/notes.json","PUT",{message:"Sync notes",branch:s.branch,sha,content:encode({...doc,notes:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
  if(session!==s)return;
- const sent=new Set(batch);const remaining=pending.filter(n=>!sent.has(n));store(cards,apply(merged,remaining),remaining);render();status(remaining.length?"待同步":"已同步云端");if(batch.length&&!remaining.length)toast("已同步云端");
+ const sent=new Set(batch);const remaining=pending.filter(n=>!sent.has(n));store(cards,apply(merged,remaining),remaining);render();status(pendingCount()?"待同步":"已同步云端");if(batch.length&&!pendingCount())toast("已同步云端");
  break;
  }
- const c=await readFile(s,"cards");if(session!==s)return;store(c.doc.cards,notes,pending);render();
- }catch(e){if(session===s)status("离线模式 · 本地缓存");}
- finally{if(session===s){setBusy(false);status($("syncState").textContent);if(pending.length&&$("syncState").textContent!=="离线模式 · 本地缓存")setTimeout(()=>void refresh(),50);}}
+ await syncCards(s);
+ }catch(e){if(session===s){status(e.cardConflict?"卡片存在同步冲突 · 本地修改已保留":"离线模式 · 本地缓存");if(e.cardConflict)failure(e.message);}}
+ finally{if(session===s){setBusy(false);status($("syncState").textContent);if(pendingCount()&&$("syncState").textContent==="待同步")setTimeout(()=>void refresh(),50);}}
+}
+function cardConflict(message){const e=new Error(message);e.cardConflict=true;return e;}
+function applyCardPatches(rows,ops){
+ const result=rows.map(card=>({...card}));
+ for(const op of ops){
+  const card=result.find(c=>c.id===op.id);
+  if(!card)throw cardConflict("云端卡片已不存在，修改仍保留在本机。");
+  Object.assign(card,op.fields);
+  if(op.templates.length){
+   if(!Array.isArray(card.templates)||card.templates.length!==op.templateCount)throw cardConflict("云端模板数量已变化，修改仍保留在本机。");
+   card.templates=card.templates.map(t=>({...t}));
+   for(const change of op.templates){
+    const t=card.templates[change.index];
+    for(const [key,value] of Object.entries(change.fields)){
+     if(t[key]!==change.before[key]&&t[key]!==value)throw cardConflict("云端同一模板已变更，修改仍保留在本机。");
+     t[key]=value;
+    }
+   }
+  }
+ }
+ return result;
+}
+async function syncCards(s){
+ for(let attempt=0;attempt<4;attempt++){
+  const {doc,sha}=await readFile(s,"cards");if(session!==s)return;
+  const batch=[...pendingCards],merged=applyCardPatches(doc.cards,batch);
+  if(batch.length){try{await api(s,"/contents/cards.json","PUT",{message:"Update cards",branch:s.branch,sha,content:encode({...doc,cards:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
+  if(session!==s)return;
+  const sent=new Set(batch),remaining=pendingCards.filter(op=>!sent.has(op));
+  store(applyCardPatches(merged,remaining),notes,pending,remaining);render();status(pendingCount()?"待同步":"已同步云端");if(batch.length&&!pendingCount())toast("已同步云端");return;
+ }
 }
 const labels={dateMeta:"日期",statusText:"状态",kind:"分类",oralKeywords:"关键词",memoryHook:"记忆提示",doPoints:"推荐做法",dontPoints:"避免事项",defaultNote:"备注",details:"详情",steps:"步骤",antiPattern:"常见误区",aiTip:"AI 提示",sources:"来源",ref:"参考",text:"内容",templates:"模板",label:"名称",omitted:"省略内容"};
 function valueNode(v){
@@ -108,15 +141,59 @@ function render(){
  $("count").textContent=list.length+" 条";const feed=$("feed");feed.replaceChildren();if(!list.length)feed.append(el("p","暂无符合条件的内容","empty"));
  for(const {item,kind} of list){
  const formal=kind==="正式卡片";const a=el("article",null,"card");a.tabIndex=-1;if(formal)a.id="card-"+item.id;
- a.append(el("div",[kind,formal?item.dateMeta:(item.updatedAt||"").replace("T"," ").slice(0,16)].filter(Boolean).join(" · "),"meta"));
+ const c=classification(item);
+ a.append(el("div",[kind,[c.category,c.subCategory].filter(Boolean).join(" / "),formal?item.kind:(item.updatedAt||"").replace("T"," ").slice(0,16)].filter(Boolean).join(" · "),"meta"));
  if(item.title)a.append(el("h2",item.title));if(!formal)a.append(el("p",item.body,"note-body"));else if(item.memoryHook)a.append(valueNode(item.memoryHook));
- const c=classification(item);a.append(el("div",[c.category,c.subCategory].filter(Boolean).join(" / "),"meta classification"));
+
  if(formal){
- const d=el("details");d.append(el("summary","展开卡片"));for(const [k,v] of Object.entries(item)){if(["id","title","tags","category","subCategory","backlinks","statusClass","memoryHook","dateMeta"].includes(k)||v==null||v===""||Array.isArray(v)&&!v.length)continue;const section=el("section");section.append(el("h3",labels[k]||k),valueNode(v));d.append(section);}a.append(d);
+ const d=el("details");d.append(el("summary","展开卡片"));
+ function section(key,value,parent=d){if(value==null||value===""||Array.isArray(value)&&!value.length||typeof value==="object"&&!Array.isArray(value)&&!Object.keys(value).length)return;const part=el("section");part.append(el("h3",labels[key]||key),valueNode(value));parent.append(part);}
+ if(item.templates?.length){
+  const group=el("section");group.append(el("h3","模板"));
+  for(const t of item.templates){const part=el("section");part.append(el("strong",t.label),el("p",t.text,"content"),btn("一键复制",()=>copyTemplate(t.text),"tag"));group.append(part);}d.append(group);
+ }else{section("doPoints",item.doPoints);section("dontPoints",item.dontPoints);}
+ const sources=el("details");sources.append(el("summary","查看来源与原话"));for(const k of ["defaultNote","details","sources","omitted"])section(k,item[k],sources);d.append(sources);a.append(d);
  for(const link of item.backlinks||[])a.append(btn("↗ "+link.label,()=>showCard(link.targetId),"link"));
+ const actions=el("div",null,"actions");actions.append(btn("编辑卡片",()=>openCardEditor(item),"card-action"));a.append(actions);
  }else{const act=el("div",null,"actions");act.append(btn("编辑",()=>openEditor(item),"note-action"),btn("删除",()=>remove(item),"note-action delete"));a.append(act);}
  feed.append(a);}
  
+}
+async function copyTemplate(text){try{await navigator.clipboard.writeText(text||"");toast("已复制");}catch{toast("复制失败，请长按模板正文复制");}}
+function cardBranches(value=""){const choices=taxonomy[$("cardCategory").value]||[];const select=$("cardSubCategory");select.replaceChildren(new Option("不选二级分支",""),...choices.map(v=>new Option(v,v)));select.value=choices.includes(value)?value:"";$("cardSubField").hidden=!choices.length;}
+const cardFields={title:"cardTitle",memoryHook:"cardMemory",doPoints:"cardDo",dontPoints:"cardDont",defaultNote:"cardNote"};
+const fieldText=(card,key)=>Array.isArray(card[key])?card[key].join("\n"):String(card[key]??"");
+function clearCardEditor(){$("cardError").textContent="";$("cardEntry").reset();$("cardTemplates").replaceChildren();cardEditing=null;}
+function openCardEditor(card){
+ if(!session)return;
+ cardEditing=structuredClone(card);const c=classification(card);
+ $("cardCategory").value=c.category;cardBranches(c.subCategory);
+ for(const [key,id] of Object.entries(cardFields))$(id).value=fieldText(card,key);
+ const templates=$("cardTemplates");templates.replaceChildren();
+ (card.templates||[]).forEach((t,index)=>{const part=el("section");const label=el("input");label.value=t.label??"";label.id="templateName"+index;
+ const body=el("textarea");body.value=t.text??"";body.id="templateText"+index;
+ const nameLabel=el("label","模板名称");nameLabel.htmlFor=label.id;const textLabel=el("label","模板正文");textLabel.htmlFor=body.id;part.append(nameLabel,label,textLabel,body);templates.append(part);});
+ $("cardEditor").showModal();$("cardTitle").focus();
+}
+function submitCard(e){
+ e.preventDefault();if(!session||!cardEditing)return;
+ const original=cardEditing,fields={},templates=[];
+ for(const [key,id] of Object.entries(cardFields)){
+  const raw=$(id).value;if(raw===fieldText(original,key))continue;
+  fields[key]=["doPoints","dontPoints"].includes(key)?raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean):raw;
+ }
+ if(!$("cardTitle").value.trim()){$("cardTitle").focus();return;}
+ const c=classification(original),nextCategory=$("cardCategory").value,nextSub=$("cardSubCategory").value;
+ if(nextCategory!==c.category)fields.category=nextCategory;
+ if(nextSub!==c.subCategory||nextCategory!==c.category)fields.subCategory=nextSub;
+ (original.templates||[]).forEach((t,index)=>{const changes={},before={};
+ for(const [key,prefix] of [["label","templateName"],["text","templateText"]]){const value=$(prefix+index).value;if(value!==String(t[key]??"")){changes[key]=value;before[key]=t[key];}}
+ if(Object.keys(changes).length)templates.push({index,fields:changes,before});});
+ if(!Object.keys(fields).length&&!templates.length){$("cardEditor").close();clearCardEditor();return;}
+ const op={id:original.id,fields,templates,templateCount:original.templates?.length||0};
+ try{store(applyCardPatches(cards,[op]),notes,pending,[...pendingCards,op]);}
+ catch(e){$("cardError").textContent=e.message;return;}
+ $("cardEditor").close();clearCardEditor();category=nextCategory;subCategory=nextSub;tab="全部";$("search").value="";render();status("待同步");void refresh();
 }
 function editorBranches(value=""){const choices=taxonomy[$("categoryInput").value]||[];const select=$("subCategoryInput");select.replaceChildren(new Option("不选二级分支",""),...choices.map(v=>new Option(v,v)));select.value=choices.includes(value)?value:"";$("subCategoryField").hidden=!choices.length;}
 function openEditor(note=null){
@@ -140,10 +217,12 @@ function queue(op){
 $("unlock").onsubmit=unlock;$("lock").onclick=lock;$("forget").onclick=lock;$("sync").onclick=refresh;$("add").onclick=()=>openEditor();$("search").oninput=render;$("entry").onsubmit=submit;$("cancel").onclick=()=>$("editor").close();
 $("categoryInput").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
 $("categoryInput").onchange=()=>editorBranches();
+$("cardCategory").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
+$("cardCategory").onchange=()=>cardBranches();$("cardEntry").onsubmit=submitCard;$("cardCancel").onclick=()=>{$("cardEditor").close();clearCardEditor();};$("cardEditor").addEventListener("cancel",clearCardEditor);
 window.addEventListener("online",()=>void refresh());
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
 window.addEventListener("pageshow",e=>{if(e.persisted&&!localStorage.getItem(key)&&session)lock();});
-window.addEventListener("storage",e=>{if((e.key===key||e.key===null)&&!e.newValue&&session){pending=[];lock();}});
+window.addEventListener("storage",e=>{if((e.key===key||e.key===null)&&!e.newValue&&session){pending=[];pendingCards=[];lock();}});
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.token){for(const id of ["owner","repo","branch","token"])$(id).value=saved[id];$("forget").hidden=false;void unlock();}}catch{$("gateError").textContent="请重新输入令牌解锁。";}
 
 </script></body></html>
