@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U74fcLvViSEBj/uQptIq0ampxuCz5KOaWQ4NDPI8iXY='; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>私人知识库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1LfhEP11CNvJLdqORxBWLezzLwF0MRAArMnYAczgRIk='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
 <style>
 :root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary,#add{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}#add{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:max(20px,calc((100vw - 830px)/2));border-radius:50%;height:56px;width:56px;font-size:32px;line-height:1;box-shadow:0 5px 18px #163e2328}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
 </style></head><body>
@@ -8,26 +8,31 @@
 <details><summary>仓库设置</summary><label for="owner">Owner</label><input id="owner" value="Kulerlj" required><label for="repo">Repo</label><input id="repo" value="kb-data" required><label for="branch">Branch</label><input id="branch" value="main" required></details>
 <button class="primary" id="enter">解锁进入</button><small>令牌保存在此浏览器。请仅授权私有数据仓库的 Contents 读写权限。</small><p id="gateError" role="alert" class="error"></p><button type="button" id="forget" hidden>清除本地密钥</button></form></main>
 <main id="desk" class="wrap" hidden><header class="bar"><h1>个人知识库</h1><div><button id="sync">刷新同步</button> <button id="lock">锁定 / 清除本地密钥</button></div></header>
-<input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索"><nav id="tabs" class="filters" aria-label="内容类型"></nav><div id="tags" class="tags"></div><p id="count" class="meta"></p><p id="failure" role="alert" hidden></p><section id="feed"></section><button id="add" aria-label="新增随手记">＋</button></main>
+<p id="syncState" class="meta" role="status"></p><input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索"><nav id="tabs" class="filters" aria-label="内容类型"></nav><div id="tags" class="tags"></div><p id="count" class="meta"></p><p id="failure" role="alert" hidden></p><section id="feed"></section><button id="add" aria-label="新增随手记">＋</button></main>
 <dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><label for="tagInput">标签</label><input id="tagInput" placeholder="多个标签用空格分隔"><div class="tags" id="presets"></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const key="kb.private.session.v1", preset=["AI学习","书籍应用","视频灵感","软件","随手记"];
-let session=null,cards=[],notes=[],tab="全部",tag="",editing=null,pending=null,busy=false,timer;
+let session=null,cards=[],notes=[],tab="全部",tag="",editing=null,pending=[],busy=false,timer;
+const cacheKey="kb.private.cache.v2";
 const cleanTags=s=>[...new Set(s.split(/[\s,#，＃]+/u).filter(Boolean))];
 const el=(name,text,cls)=>{const n=document.createElement(name);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 function btn(text,fn,cls){const n=el("button",text,cls);n.type="button";n.onclick=fn;return n;}
 function toast(msg){clearTimeout(timer);$("toast").textContent=msg;$("toast").hidden=false;timer=setTimeout(()=>$("toast").hidden=true,3000);}
-function setBusy(on){busy=on;for(const id of ["enter","sync","add"])$(id).disabled=on;document.querySelectorAll(".note-action").forEach(n=>n.disabled=on);}
-function failure(msg){$("failure").hidden=!msg;$("failure").replaceChildren();if(msg)$("failure").append(document.createTextNode(msg+" "),btn("重试",()=>pending?persist():refresh()));}
+function setBusy(on){busy=on;for(const id of ["enter","sync"])$(id).disabled=on;}
+function failure(msg){$("failure").hidden=!msg;$("failure").replaceChildren();if(msg)$("failure").append(document.createTextNode(msg+" "),btn("重试",()=>refresh()));}
 function encode(data){const bytes=new TextEncoder().encode(JSON.stringify(data,null,2)+"\n");let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary);}
 function decode(value){const binary=atob(value.replace(/\s/g,""));return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));}
 async function api(s,suffix="",method="GET",body=null,accept="application/vnd.github+json"){
  const url="https://api.github.com/repos/"+[s.owner,s.repo].map(encodeURIComponent).join("/")+suffix;
- const response=await fetch(url,{method,cache:"no-store",redirect:"error",credentials:"omit",referrerPolicy:"no-referrer",signal:s.controller.signal,headers:{Authorization:"Bearer "+s.token,Accept:accept,"X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ const controller=new AbortController(), stop=()=>controller.abort();
+ const timeout=setTimeout(stop,method==="PUT"?8000:6000);s.controller.signal.addEventListener("abort",stop,{once:true});
+ try {if(s.controller.signal.aborted)stop();
+ const response=await fetch(url,{method,cache:"no-store",redirect:"error",credentials:"omit",referrerPolicy:"no-referrer",signal:controller.signal,headers:{Authorization:"Bearer "+s.token,Accept:accept,"X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
  if(!response.ok){const error=new Error("GitHub 请求失败（"+response.status+"）"+([401,403,404].includes(response.status)?"，请核对仓库、分支和令牌权限。":"，请稍后重试。"));error.status=response.status;throw error;}
- return response.json();
+ return await response.json();
+ }finally{clearTimeout(timeout);s.controller.signal.removeEventListener("abort",stop);}
 }
 async function privateOnly(s){if((await api(s)).private!==true)throw Error("请选择私有数据仓库。");}
 async function readFile(s,type){
@@ -39,22 +44,42 @@ async function readFile(s,type){
  if(type==="notes"&&rows.some(r=>typeof r.body!=="string"||!Array.isArray(r.tags)))throw Error("随手记文件格式无效。");
  return {doc,sha:file.sha};
 }
-async function load(s){await privateOnly(s);const [c,n]=await Promise.all([readFile(s,"cards"),readFile(s,"notes")]);if(session!==s)return;cards=c.doc.cards;notes=n.doc.notes;}
-async function unlock(e){e?.preventDefault();if(busy)return;setBusy(true);$("gateError").textContent="";
+function scope(s){return [s.owner,s.repo,s.branch].join("/");}
+function store(c,n,q){localStorage.setItem(cacheKey,JSON.stringify({scope:scope(session),cards:c,notes:n,pending:q}));cards=c;notes=n;pending=q;}
+function status(message){$("sync").textContent=pending.length?"待同步 ("+pending.length+")":"刷新同步";$("sync").classList.toggle("primary",pending.length>0);$("syncState").textContent=message;}
+function timestamp(n){const t=Date.parse(n.updatedAt);return Number.isFinite(t)?t:0;}
+function apply(rows,ops){const map=new Map(rows.map(n=>[n.id,n]));for(const op of ops){const current=map.get(op.id);if(!current||timestamp(op)>timestamp(current)||timestamp(op)===timestamp(current)&&(op.deleted&&!current.deleted||!!op.deleted===!!current.deleted&&JSON.stringify(op)>JSON.stringify(current)))map.set(op.id,op);}return [...map.values()].sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")));}
+function enter(){ $("token").value="";$("gate").hidden=true;$("desk").hidden=false;render();status("离线模式 · 本地缓存");}
+async function unlock(e){e?.preventDefault();if(busy)return;$("gateError").textContent="";
  const s={owner:$("owner").value.trim(),repo:$("repo").value.trim(),branch:$("branch").value.trim(),token:$("token").value.trim(),controller:new AbortController()};session=s;
- try{await load(s);if(session!==s)return;const {controller,...saved}=s;try{localStorage.setItem(key,JSON.stringify(saved));}catch{toast("此浏览器无法记住令牌");}
- $("token").value="";$("gate").hidden=true;$("desk").hidden=false;render();
- }catch(e){if(session===s){$("gateError").textContent=e.message;session=null;}}finally{if(!session||session===s)setBusy(false);}
+ try{
+ const cached=JSON.parse(localStorage.getItem(cacheKey)||"null"),saved=JSON.parse(localStorage.getItem(key)||"null");
+ if(cached&&cached.scope===scope(s)&&saved?.token===s.token&&Array.isArray(cached.cards)&&Array.isArray(cached.notes)&&Array.isArray(cached.pending)){cards=cached.cards;notes=cached.notes;pending=cached.pending;enter();void refresh();return;}
+ setBusy(true);await privateOnly(s);const [c,n]=await Promise.all([readFile(s,"cards"),readFile(s,"notes")]);if(session!==s)return;
+ const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[]);enter();setBusy(false);status("已同步云端");
+ }catch(e){if(session===s){$("gateError").textContent=e.message;session=null;}}finally{if(session===s&&$("desk").hidden||!session)setBusy(false);}
 }
 function lock(){
- if(pending&&!confirm("还有未同步的修改。清除本机密钥并放弃这次修改？"))return;
- session?.controller.abort();session=null;localStorage.removeItem(key);cards=[];notes=[];editing=null;pending=null;tab="全部";tag="";setBusy(false);
+ if(pending.length&&!confirm("还有未同步的修改。清除本机密钥并放弃这些本地修改？"))return;
+ session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];tab="全部";tag="";setBusy(false);
  $("entry").reset();$("editor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
- for(const id of ["feed","tags","count","gateError","toast"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
+ for(const id of ["feed","tags","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
 }
 async function refresh(){
- if(busy)return;if(pending){await persist();return;}
- const s=session;setBusy(true);try{await load(s);if(session===s){render();failure("");toast("已同步");}}catch(e){if(session===s)failure(e.message);}finally{if(session===s)setBusy(false);}
+ if(busy||!session)return;const s=session;setBusy(true);failure("");
+ try{
+ await privateOnly(s);
+ for(let attempt=0;attempt<4;attempt++){
+ const {doc,sha}=await readFile(s,"notes");if(session!==s)return;
+ const batch=[...pending],merged=apply(doc.notes,batch);
+ if(batch.length){try{await api(s,"/contents/notes.json","PUT",{message:"Sync notes",branch:s.branch,sha,content:encode({...doc,notes:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
+ if(session!==s)return;
+ const sent=new Set(batch);const remaining=pending.filter(n=>!sent.has(n));store(cards,apply(merged,remaining),remaining);render();status(remaining.length?"待同步":"已同步云端");if(batch.length&&!remaining.length)toast("已同步云端");
+ break;
+ }
+ const c=await readFile(s,"cards");if(session!==s)return;store(c.doc.cards,notes,pending);render();
+ }catch(e){if(session===s)status("离线模式 · 本地缓存");}
+ finally{if(session===s){setBusy(false);status($("syncState").textContent);if(pending.length&&$("syncState").textContent!=="离线模式 · 本地缓存")setTimeout(()=>void refresh(),50);}}
 }
 const labels={dateMeta:"日期",statusText:"状态",kind:"分类",oralKeywords:"关键词",memoryHook:"记忆提示",doPoints:"推荐做法",dontPoints:"避免事项",defaultNote:"备注",details:"详情",steps:"步骤",antiPattern:"常见误区",aiTip:"AI 提示",sources:"来源",ref:"参考",text:"内容",templates:"模板",label:"名称",omitted:"省略内容"};
 function valueNode(v){
@@ -65,7 +90,7 @@ function valueNode(v){
 function showCard(id){tag="";tab="正式卡片";$("search").value="";render();const n=document.getElementById("card-"+id);if(n){n.querySelector("details").open=true;n.focus();n.scrollIntoView({block:"start"});}else toast("未找到链接的卡片");}
 function tagButton(v){return btn("#"+v,()=>{tag=tag===v?"":v;render();},"tag");}
 function render(){
- const records=[...notes.map(item=>({item,kind:"随手记"})),...cards.map(item=>({item,kind:"正式卡片"}))];
+ const records=[...notes.filter(n=>!n.deleted).map(item=>({item,kind:"随手记"})),...cards.map(item=>({item,kind:"正式卡片"}))];
  const selected=records.filter(r=>tab==="全部"||r.kind===tab);
  const query=$("search").value.trim().toLocaleLowerCase();
  const list=selected.filter(({item})=>(!tag||(item.tags||[]).includes(tag))&&(!query||JSON.stringify(item).toLocaleLowerCase().includes(query)));
@@ -82,41 +107,32 @@ function render(){
  for(const link of item.backlinks||[])a.append(btn("↗ "+link.label,()=>showCard(link.targetId),"link"));
  }else{const act=el("div",null,"actions");act.append(btn("编辑",()=>openEditor(item),"note-action"),btn("删除",()=>remove(item),"note-action delete"));a.append(act);}
  feed.append(a);}
- document.querySelectorAll(".note-action").forEach(n=>n.disabled=busy||!!pending);$("add").disabled=busy||!!pending;
+ 
 }
 function openEditor(note=null){
- if(busy||pending)return;editing=note?structuredClone(note):null;$("editorTitle").textContent=note?"编辑随手记":"新增随手记";
+ if(!session)return;editing=note?structuredClone(note):null;$("editorTitle").textContent=note?"编辑随手记":"新增随手记";
  $("heading").value=note?.title||"";$("bodyText").value=note?.body||"";$("tagInput").value=(note?.tags||["随手记"]).map(t=>"#"+t).join(" ");
  $("editor").showModal();$("bodyText").focus();
 }
-function remove(note){if(!busy&&!pending&&confirm("删除这条随手记？"))queue({before:structuredClone(note),after:null});}
+function remove(note){if(session&&confirm("删除这条随手记？"))queue({before:structuredClone(note),after:null});}
 function submit(e){
- e.preventDefault();if(busy||pending)return;const body=$("bodyText").value.trim();if(!body){$("bodyText").focus();return;}
+ e.preventDefault();if(!session)return;const body=$("bodyText").value.trim();if(!body){$("bodyText").focus();return;}
  const now=new Date().toISOString(), after={...(editing||{id:crypto.randomUUID(),createdAt:now}),updatedAt:now,title:$("heading").value.trim(),body,tags:cleanTags($("tagInput").value)};
  const before=editing;editing=null;$("editor").close();$("entry").reset();tab="随手记";tag="";$("search").value="";queue({before,after});
 }
-function queue(op){pending={...op,forkId:crypto.randomUUID()};const id=(op.before||op.after).id;notes=notes.filter(n=>n.id!==id);if(op.after)notes.unshift(op.after);render();void persist();}
-function equal(a,b){if(Object.is(a,b))return true;if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));}
-function merge(latest,op){
- const id=(op.before||op.after).id,cur=latest.find(n=>n.id===id);
- if(equal(cur,op.after)||(!cur&&!op.after))return {rows:latest};
- if(!op.before&&!cur||equal(cur,op.before)){const rows=latest.filter(n=>n.id!==id);if(op.after)rows.unshift(op.after);return {rows};}
- if(!op.after)return {rows:latest,message:"另一台设备修改了这条随手记，已保留最新版本。"};
- if(latest.some(n=>n.id===op.forkId))return {rows:latest,message:"已保留两个版本。"};
- const copy={...op.after,id:op.forkId,title:(op.after.title||"随手记")+"（冲突副本）"};return {rows:[copy,...latest],message:"检测到同时修改，已另存你的版本。"};
-}
-async function persist(){
- if(busy||!pending)return;const s=session,op=pending;setBusy(true);failure("");
- try{await privateOnly(s);for(let attempt=0;attempt<5;attempt++){
- const {doc,sha}=await readFile(s,"notes");const result=merge(doc.notes,op);
- if(result.rows!==doc.notes){try{await api(s,"/contents/notes.json","PUT",{message:"Update notes",branch:s.branch,sha,content:encode({...doc,notes:result.rows})});}catch(e){if(e.status===409&&attempt<4)continue;throw e;}}
- if(session!==s)return;notes=result.rows;pending=null;render();toast(result.message||"已保存并同步");return;
- }}catch(e){if(session===s)failure("尚未同步，请保留本页。"+e.message);}finally{if(session===s){setBusy(false);render();}}
+function queue(op){
+ const now=new Date(Math.max(Date.now(),Date.parse(op.before?.updatedAt||0)+1||0)).toISOString();
+ const record=op.after?{...op.after,updatedAt:now,deleted:false}:{...op.before,updatedAt:now,deleted:true};
+ const next=[...pending.filter(n=>n.id!==record.id),record];
+ try{store(cards,apply(notes,[record]),next);render();status("待同步");void refresh();}
+ catch(e){failure("本地存储空间不足，修改未保存："+e.message);if(op.after){openEditor(op.after);}}
 }
 $("unlock").onsubmit=unlock;$("lock").onclick=lock;$("forget").onclick=lock;$("sync").onclick=refresh;$("add").onclick=()=>openEditor();$("search").oninput=render;$("entry").onsubmit=submit;$("cancel").onclick=()=>$("editor").close();
 for(const t of preset)$("presets").append(btn("#"+t,()=>{const current=cleanTags($("tagInput").value);$("tagInput").value=[...new Set([...current,t])].map(x=>"#"+x).join(" ");},"tag"));
-window.addEventListener("beforeunload",e=>{if(pending){e.preventDefault();e.returnValue="";}});
+window.addEventListener("online",()=>void refresh());
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
 window.addEventListener("pageshow",e=>{if(e.persisted&&!localStorage.getItem(key)&&session)lock();});
-window.addEventListener("storage",e=>{if((e.key===key||e.key===null)&&!e.newValue&&session)lock();});
+window.addEventListener("storage",e=>{if((e.key===key||e.key===null)&&!e.newValue&&session){pending=[];lock();}});
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.token){for(const id of ["owner","repo","branch","token"])$(id).value=saved[id];$("forget").hidden=false;void unlock();}}catch{$("gateError").textContent="请重新输入令牌解锁。";}
+
 </script></body></html>
