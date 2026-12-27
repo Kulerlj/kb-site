@@ -1,22 +1,24 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1LfhEP11CNvJLdqORxBWLezzLwF0MRAArMnYAczgRIk='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+B+1xTGvJTmfkcJUyq5m6mb7Z4fZqXv4jMQ/E8mPbX4='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
 <style>
 :root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary,#add{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}#add{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:max(20px,calc((100vw - 830px)/2));border-radius:50%;height:56px;width:56px;font-size:32px;line-height:1;box-shadow:0 5px 18px #163e2328}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
+select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white;color:inherit}.branches button,.types button{font-size:14px;padding:5px 10px}.branches{padding:8px 0;border-bottom:1px solid var(--line)}.types{justify-content:flex-end}.classification{color:var(--green)}@media(max-width:560px){.categories button{flex:0 0 auto;min-height:40px}.branches button{flex:0 0 auto}.types button{flex:0 0 auto}}
 </style></head><body>
 <main id="gate"><form id="unlock" class="lockbox"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
 <h1>私人知识库</h1><p class="muted">解锁后查看卡片和随手记。</p><label for="token">GitHub 私人访问令牌</label><input id="token" required type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fine-grained token">
 <details><summary>仓库设置</summary><label for="owner">Owner</label><input id="owner" value="Kulerlj" required><label for="repo">Repo</label><input id="repo" value="kb-data" required><label for="branch">Branch</label><input id="branch" value="main" required></details>
 <button class="primary" id="enter">解锁进入</button><small>令牌保存在此浏览器。请仅授权私有数据仓库的 Contents 读写权限。</small><p id="gateError" role="alert" class="error"></p><button type="button" id="forget" hidden>清除本地密钥</button></form></main>
 <main id="desk" class="wrap" hidden><header class="bar"><h1>个人知识库</h1><div><button id="sync">刷新同步</button> <button id="lock">锁定 / 清除本地密钥</button></div></header>
-<p id="syncState" class="meta" role="status"></p><input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索"><nav id="tabs" class="filters" aria-label="内容类型"></nav><div id="tags" class="tags"></div><p id="count" class="meta"></p><p id="failure" role="alert" hidden></p><section id="feed"></section><button id="add" aria-label="新增随手记">＋</button></main>
-<dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><label for="tagInput">标签</label><input id="tagInput" placeholder="多个标签用空格分隔"><div class="tags" id="presets"></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<p id="syncState" class="meta" role="status"></p><input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索"><nav id="categories" class="filters categories" aria-label="一级分类"></nav><nav id="branches" class="filters branches" aria-label="二级分支" hidden></nav><nav id="tabs" class="filters types" aria-label="内容类型"></nav><p id="count" class="meta"></p><p id="failure" role="alert" hidden></p><section id="feed"></section><button id="add" aria-label="新增随手记">＋</button></main>
+<dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const key="kb.private.session.v1", preset=["AI学习","书籍应用","视频灵感","软件","随手记"];
-let session=null,cards=[],notes=[],tab="全部",tag="",editing=null,pending=[],busy=false,timer;
+const key="kb.private.session.v1";
+const taxonomy={"视频创作学习":["选题与需求","标题与封面","文案与开头","剪辑与动画","运营与复盘"],"视频创作模板":["标题封面模板","开头互动句式","脚本分镜骨架","发布复盘清单"],"AI学习":["提示词与协作","工具与工作流","踩坑与边界"],"软件设计":["产品思路","界面与交互","协作与规范"]};
+const categoryNames=["全部",...Object.keys(taxonomy),"待整理"];
+let session=null,cards=[],notes=[],tab="全部",category="全部",subCategory="",editing=null,pending=[],busy=false,timer;
 const cacheKey="kb.private.cache.v2";
-const cleanTags=s=>[...new Set(s.split(/[\s,#，＃]+/u).filter(Boolean))];
 const el=(name,text,cls)=>{const n=document.createElement(name);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 function btn(text,fn,cls){const n=el("button",text,cls);n.type="button";n.onclick=fn;return n;}
 function toast(msg){clearTimeout(timer);$("toast").textContent=msg;$("toast").hidden=false;timer=setTimeout(()=>$("toast").hidden=true,3000);}
@@ -41,7 +43,7 @@ async function readFile(s,type){
  const doc=file.encoding==="base64"?decode(file.content):await api(s,path,"GET",null,"application/vnd.github.raw+json");
  const rows=doc[type];
  if(!file.sha||doc.version!==1||!Array.isArray(rows)||rows.some(r=>!r||r.id==null)||new Set(rows.map(r=>String(r.id))).size!==rows.length)throw Error(type+".json 格式或编号无效。");
- if(type==="notes"&&rows.some(r=>typeof r.body!=="string"||!Array.isArray(r.tags)))throw Error("随手记文件格式无效。");
+ if(type==="notes"&&rows.some(r=>typeof r.body!=="string"||(r.tags!==undefined&&!Array.isArray(r.tags))))throw Error("随手记文件格式无效。");
  return {doc,sha:file.sha};
 }
 function scope(s){return [s.owner,s.repo,s.branch].join("/");}
@@ -61,9 +63,9 @@ async function unlock(e){e?.preventDefault();if(busy)return;$("gateError").textC
 }
 function lock(){
  if(pending.length&&!confirm("还有未同步的修改。清除本机密钥并放弃这些本地修改？"))return;
- session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];tab="全部";tag="";setBusy(false);
+ session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];tab="全部";category="全部";subCategory="";setBusy(false);
  $("entry").reset();$("editor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
- for(const id of ["feed","tags","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
+ for(const id of ["feed","categories","branches","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
 }
 async function refresh(){
  if(busy||!session)return;const s=session;setBusy(true);failure("");
@@ -87,38 +89,46 @@ function valueNode(v){
  if(v&&typeof v==="object"){const block=el("div");for(const [k,value] of Object.entries(v)){if(value==null||value===""||Array.isArray(value)&&!value.length)continue;const p=el("section");p.append(el("strong",labels[k]||k),valueNode(value));block.append(p);}return block;}
  return el("p",String(v??""),"content");
 }
-function showCard(id){tag="";tab="正式卡片";$("search").value="";render();const n=document.getElementById("card-"+id);if(n){n.querySelector("details").open=true;n.focus();n.scrollIntoView({block:"start"});}else toast("未找到链接的卡片");}
-function tagButton(v){return btn("#"+v,()=>{tag=tag===v?"":v;render();},"tag");}
+function showCard(id){category="全部";subCategory="";tab="全部";$("search").value="";render();const n=document.getElementById("card-"+id);if(n){n.querySelector("details").open=true;n.focus();n.scrollIntoView({block:"start"});}else toast("未找到链接的卡片");}
+function classification(item){
+ const name=Object.hasOwn(taxonomy,item.category)?item.category:"待整理";
+ return {category:name,subCategory:taxonomy[name]?.includes(item.subCategory)?item.subCategory:""};
+}
+function filterButton(text,active,fn){const n=btn(text,fn);n.setAttribute("aria-pressed",String(active));return n;}
 function render(){
  const records=[...notes.filter(n=>!n.deleted).map(item=>({item,kind:"随手记"})),...cards.map(item=>({item,kind:"正式卡片"}))];
  const selected=records.filter(r=>tab==="全部"||r.kind===tab);
  const query=$("search").value.trim().toLocaleLowerCase();
- const list=selected.filter(({item})=>(!tag||(item.tags||[]).includes(tag))&&(!query||JSON.stringify(item).toLocaleLowerCase().includes(query)));
- $("tabs").replaceChildren(...["全部","随手记","正式卡片"].map(v=>{const n=btn(v,()=>{tab=v;tag="";render();});n.setAttribute("aria-pressed",String(tab===v));return n;}));
- $("tags").replaceChildren(...[...new Set(selected.flatMap(({item})=>item.tags||[]))].map(v=>{const n=tagButton(v);n.setAttribute("aria-pressed",String(v===tag));return n;}));
+ const list=selected.filter(({item})=>{const c=classification(item);return (category==="全部"||c.category===category)&&(!subCategory||c.subCategory===subCategory)&&(!query||JSON.stringify({...item,...c}).toLocaleLowerCase().includes(query));});
+ $("categories").replaceChildren(...categoryNames.map(v=>filterButton(v,category===v,()=>{category=v;subCategory="";render();})));
+ const branches=taxonomy[category]||[];
+ $("branches").hidden=!branches.length;
+ $("branches").replaceChildren(...branches.map(v=>filterButton(v,subCategory===v,()=>{subCategory=subCategory===v?"":v;render();})));
+ $("tabs").replaceChildren(...[["全部","全部"],["正式卡片","仅卡片"],["随手记","仅随手记"]].map(([v,label])=>filterButton(label,tab===v,()=>{tab=v;render();})));
  $("count").textContent=list.length+" 条";const feed=$("feed");feed.replaceChildren();if(!list.length)feed.append(el("p","暂无符合条件的内容","empty"));
  for(const {item,kind} of list){
  const formal=kind==="正式卡片";const a=el("article",null,"card");a.tabIndex=-1;if(formal)a.id="card-"+item.id;
  a.append(el("div",[kind,formal?item.dateMeta:(item.updatedAt||"").replace("T"," ").slice(0,16)].filter(Boolean).join(" · "),"meta"));
  if(item.title)a.append(el("h2",item.title));if(!formal)a.append(el("p",item.body,"note-body"));else if(item.memoryHook)a.append(valueNode(item.memoryHook));
- const t=el("div",null,"tags");for(const v of item.tags||[])t.append(tagButton(v));a.append(t);
+ const c=classification(item);a.append(el("div",[c.category,c.subCategory].filter(Boolean).join(" / "),"meta classification"));
  if(formal){
- const d=el("details");d.append(el("summary","展开卡片"));for(const [k,v] of Object.entries(item)){if(["id","title","tags","backlinks","statusClass","memoryHook","dateMeta"].includes(k)||v==null||v===""||Array.isArray(v)&&!v.length)continue;const section=el("section");section.append(el("h3",labels[k]||k),valueNode(v));d.append(section);}a.append(d);
+ const d=el("details");d.append(el("summary","展开卡片"));for(const [k,v] of Object.entries(item)){if(["id","title","tags","category","subCategory","backlinks","statusClass","memoryHook","dateMeta"].includes(k)||v==null||v===""||Array.isArray(v)&&!v.length)continue;const section=el("section");section.append(el("h3",labels[k]||k),valueNode(v));d.append(section);}a.append(d);
  for(const link of item.backlinks||[])a.append(btn("↗ "+link.label,()=>showCard(link.targetId),"link"));
  }else{const act=el("div",null,"actions");act.append(btn("编辑",()=>openEditor(item),"note-action"),btn("删除",()=>remove(item),"note-action delete"));a.append(act);}
  feed.append(a);}
  
 }
+function editorBranches(value=""){const choices=taxonomy[$("categoryInput").value]||[];const select=$("subCategoryInput");select.replaceChildren(new Option("不选二级分支",""),...choices.map(v=>new Option(v,v)));select.value=choices.includes(value)?value:"";$("subCategoryField").hidden=!choices.length;}
 function openEditor(note=null){
  if(!session)return;editing=note?structuredClone(note):null;$("editorTitle").textContent=note?"编辑随手记":"新增随手记";
- $("heading").value=note?.title||"";$("bodyText").value=note?.body||"";$("tagInput").value=(note?.tags||["随手记"]).map(t=>"#"+t).join(" ");
+ $("heading").value=note?.title||"";$("bodyText").value=note?.body||"";const c=classification(note||{});$("categoryInput").value=c.category;editorBranches(c.subCategory);
  $("editor").showModal();$("bodyText").focus();
 }
 function remove(note){if(session&&confirm("删除这条随手记？"))queue({before:structuredClone(note),after:null});}
 function submit(e){
  e.preventDefault();if(!session)return;const body=$("bodyText").value.trim();if(!body){$("bodyText").focus();return;}
- const now=new Date().toISOString(), after={...(editing||{id:crypto.randomUUID(),createdAt:now}),updatedAt:now,title:$("heading").value.trim(),body,tags:cleanTags($("tagInput").value)};
- const before=editing;editing=null;$("editor").close();$("entry").reset();tab="随手记";tag="";$("search").value="";queue({before,after});
+ const now=new Date().toISOString(), after={...(editing||{id:crypto.randomUUID(),createdAt:now}),updatedAt:now,title:$("heading").value.trim(),body,tags:editing?.tags||[],category:$("categoryInput").value,subCategory:$("subCategoryInput").value};
+ const before=editing;editing=null;$("editor").close();$("entry").reset();tab="全部";category=after.category;subCategory=after.subCategory;$("search").value="";queue({before,after});
 }
 function queue(op){
  const now=new Date(Math.max(Date.now(),Date.parse(op.before?.updatedAt||0)+1||0)).toISOString();
@@ -128,7 +138,8 @@ function queue(op){
  catch(e){failure("本地存储空间不足，修改未保存："+e.message);if(op.after){openEditor(op.after);}}
 }
 $("unlock").onsubmit=unlock;$("lock").onclick=lock;$("forget").onclick=lock;$("sync").onclick=refresh;$("add").onclick=()=>openEditor();$("search").oninput=render;$("entry").onsubmit=submit;$("cancel").onclick=()=>$("editor").close();
-for(const t of preset)$("presets").append(btn("#"+t,()=>{const current=cleanTags($("tagInput").value);$("tagInput").value=[...new Set([...current,t])].map(x=>"#"+x).join(" ");},"tag"));
+$("categoryInput").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
+$("categoryInput").onchange=()=>editorBranches();
 window.addEventListener("online",()=>void refresh());
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
 window.addEventListener("pageshow",e=>{if(e.persisted&&!localStorage.getItem(key)&&session)lock();});
