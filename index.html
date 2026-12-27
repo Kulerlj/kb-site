@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y7AVMAuTM1WSXhHx+Q3Tx5T/tcN7UNXFmn+RWVI0cLM='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PsvCrpAxTxiZVm5LFvTyZAJMEjuRmDaImkIcB44Qq9M='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
 <style>
 :root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary,#add{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}#add{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:max(20px,calc((100vw - 830px)/2));border-radius:50%;height:56px;width:56px;font-size:32px;line-height:1;box-shadow:0 5px 18px #163e2328}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
 select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white;color:inherit}.branches button,.types button{font-size:14px;padding:5px 10px}.branches{padding:8px 0;border-bottom:1px solid var(--line)}.types{justify-content:flex-end}.classification{color:var(--green)}@media(max-width:560px){.categories button{flex:0 0 auto;min-height:40px}.branches button{flex:0 0 auto}.types button{flex:0 0 auto}}
@@ -20,6 +20,7 @@ const taxonomy={"视频创作学习":["选题与需求","标题与封面","文�
 const categoryNames=["全部",...Object.keys(taxonomy),"待整理"];
 let session=null,cards=[],notes=[],tab="全部",category="全部",subCategory="",editing=null,pending=[],pendingCards=[],cardEditing=null,busy=false,timer;
 const cacheKey="kb.private.cache.v2";
+const openCards=new Set(),openSources=new Set();
 const el=(name,text,cls)=>{const n=document.createElement(name);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 function btn(text,fn,cls){const n=el("button",text,cls);n.type="button";n.onclick=fn;return n;}
 function toast(msg){clearTimeout(timer);$("toast").textContent=msg;$("toast").hidden=false;timer=setTimeout(()=>$("toast").hidden=true,3000);}
@@ -65,7 +66,7 @@ async function unlock(e){e?.preventDefault();if(busy)return;$("gateError").textC
 }
 function lock(){
  if(pendingCount()&&!confirm("还有未同步的修改。清除本机密钥并放弃这些本地修改？"))return;
- session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;tab="全部";category="全部";subCategory="";setBusy(false);
+ session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;openCards.clear();openSources.clear();tab="全部";category="全部";subCategory="";setBusy(false);
  $("entry").reset();$("editor").close();clearCardEditor();$("cardEditor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
  for(const id of ["feed","categories","branches","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
 }
@@ -122,13 +123,21 @@ function valueNode(v){
  if(v&&typeof v==="object"){const block=el("div");for(const [k,value] of Object.entries(v)){if(value==null||value===""||Array.isArray(value)&&!value.length)continue;const p=el("section");p.append(el("strong",labels[k]||k),valueNode(value));block.append(p);}return block;}
  return el("p",String(v??""),"content");
 }
-function showCard(id){category="全部";subCategory="";tab="全部";$("search").value="";render();const n=document.getElementById("card-"+id);if(n){n.querySelector("details").open=true;n.focus();n.scrollIntoView({block:"start"});}else toast("未找到链接的卡片");}
+function showCard(id){category="全部";subCategory="";tab="全部";$("search").value="";render();const n=document.getElementById("card-"+id);if(n){openCards.add(String(id));n.querySelector(".card-expansion").open=true;n.focus();n.scrollIntoView({block:"start"});}else toast("未找到链接的卡片");}
 function classification(item){
  const name=Object.hasOwn(taxonomy,item.category)?item.category:"待整理";
  return {category:name,subCategory:taxonomy[name]?.includes(item.subCategory)?item.subCategory:""};
 }
 function filterButton(text,active,fn){const n=btn(text,fn);n.setAttribute("aria-pressed",String(active));return n;}
+function rememberDetails(details,ids,id){if(details.open)ids.add(id);else ids.delete(id);}
+function trackDetails(details,ids,id){details.open=ids.has(id);details.addEventListener("toggle",()=>{if(details.isConnected)rememberDetails(details,ids,id);});}
 function render(){
+ // Snapshot live DOM before replacing it, including toggles whose events are still queued.
+ for(const card of $("feed").querySelectorAll("[data-card-id]")){
+  const outer=card.querySelector(".card-expansion"),inner=card.querySelector(".source-expansion");
+  if(outer)rememberDetails(outer,openCards,card.dataset.cardId);
+  if(inner)rememberDetails(inner,openSources,card.dataset.cardId);
+ }
  const records=[...notes.filter(n=>!n.deleted).map(item=>({item,kind:"随手记"})),...cards.map(item=>({item,kind:"正式卡片"}))];
  const selected=records.filter(r=>tab==="全部"||r.kind===tab);
  const query=$("search").value.trim().toLocaleLowerCase();
@@ -140,19 +149,19 @@ function render(){
  $("tabs").replaceChildren(filterButton(tab==="随手记"?"退出随手记":"随手记模式",tab==="随手记",()=>{tab=tab==="随手记"?"全部":"随手记";render();}));
  $("count").textContent=list.length+" 条";const feed=$("feed");feed.replaceChildren();if(!list.length)feed.append(el("p","暂无符合条件的内容","empty"));
  for(const {item,kind} of list){
- const formal=kind==="正式卡片";const a=el("article",null,"card");a.tabIndex=-1;if(formal)a.id="card-"+item.id;
+ const formal=kind==="正式卡片";const a=el("article",null,"card");a.tabIndex=-1;if(formal){a.id="card-"+item.id;a.dataset.cardId=String(item.id);}
  const c=classification(item);
  a.append(el("div",[kind,[c.category,c.subCategory].filter(Boolean).join(" / "),formal?item.kind:(item.updatedAt||"").replace("T"," ").slice(0,16)].filter(Boolean).join(" · "),"meta"));
  if(item.title)a.append(el("h2",item.title));if(!formal)a.append(el("p",item.body,"note-body"));else if(item.memoryHook)a.append(valueNode(item.memoryHook));
 
  if(formal){
- const d=el("details");d.append(el("summary","展开卡片"));
+ const d=el("details",null,"card-expansion");trackDetails(d,openCards,String(item.id));d.append(el("summary","展开卡片"));
  function section(key,value,parent=d){if(value==null||value===""||Array.isArray(value)&&!value.length||typeof value==="object"&&!Array.isArray(value)&&!Object.keys(value).length)return;const part=el("section");part.append(el("h3",labels[key]||key),valueNode(value));parent.append(part);}
  if(item.templates?.length){
   const group=el("section");group.append(el("h3","模板"));
   for(const t of item.templates){const part=el("section");part.append(el("strong",t.label),el("p",t.text,"content"),btn("一键复制",()=>copyTemplate(t.text),"tag"));group.append(part);}d.append(group);
  }else{section("doPoints",item.doPoints);section("dontPoints",item.dontPoints);}
- const sources=el("details");sources.append(el("summary","查看来源与原话"));for(const k of ["defaultNote","details","sources","omitted"])section(k,item[k],sources);d.append(sources);a.append(d);
+ const sources=el("details",null,"source-expansion");trackDetails(sources,openSources,String(item.id));sources.append(el("summary","查看来源与原话"));for(const k of ["defaultNote","details","sources","omitted"])section(k,item[k],sources);d.append(sources);a.append(d);
  for(const link of item.backlinks||[])a.append(btn("↗ "+link.label,()=>showCard(link.targetId),"link"));
  const actions=el("div",null,"actions");actions.append(btn("编辑卡片",()=>openCardEditor(item),"card-action"));a.append(actions);
  }else{const act=el("div",null,"actions");act.append(btn("编辑",()=>openEditor(item),"note-action"),btn("删除",()=>remove(item),"note-action delete"));a.append(act);}
