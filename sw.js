@@ -1,4 +1,4 @@
-const CACHE="kb-shell-v11";
+const CACHE="kb-shell-v12";
 const ROOT=new URL("./",self.location.href);
 const SHELL=["./","./index.html","./manifest.webmanifest"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(p=>new Request(new URL(p,ROOT),{cache:"reload"})))).then(()=>self.skipWaiting())));
