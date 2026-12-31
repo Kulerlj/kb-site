@@ -1,23 +1,29 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s9TMT7q1liaNaNRzWFOCzo9nqEKdetI5OWDVE7cAZgM='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XZyC1P2qUp9CJmY067N06rX6pmwUxrK6eEIdMaduJeo='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
 <style>
 :root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary,#add{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}#add{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:max(20px,calc((100vw - 830px)/2));border-radius:50%;height:56px;width:56px;font-size:32px;line-height:1;box-shadow:0 5px 18px #163e2328}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
 select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white;color:inherit}.branches button,.types button{font-size:14px;padding:5px 10px}.branches{padding:8px 0;border-bottom:1px solid var(--line)}.types{justify-content:flex-end}.classification{color:var(--green)}@media(max-width:560px){.categories button{flex:0 0 auto;min-height:40px}.branches button{flex:0 0 auto}.types button{flex:0 0 auto}}
 #cardEditor textarea{min-height:85px}#cardEditor .actions{position:sticky;bottom:0;background:white;padding:10px 0}#cardTemplates section{border-top:1px solid var(--line);margin-top:12px}.card details details{margin-top:16px}
-.card .content{white-space:pre-wrap;overflow-wrap:anywhere}.card details details{padding:8px 0}.card summary{cursor:pointer;line-height:1.65;padding:9px 0}.card a{color:#166041}.card section{overflow-wrap:anywhere}#cardEntry textarea{font-size:16px;min-height:92px}#cardEditor{max-height:92dvh;overflow:auto}@media(max-width:700px){input,textarea,select{font-size:16px}.card h2{line-height:1.5}.card summary,button{min-height:42px}}</style></head><body>
+.card .content{white-space:pre-wrap;overflow-wrap:anywhere}.card details details{padding:8px 0}.card summary{cursor:pointer;line-height:1.65;padding:9px 0}.card a{color:#166041}.card section{overflow-wrap:anywhere}#cardEntry textarea{font-size:16px;min-height:92px}#cardEditor{max-height:92dvh;overflow:auto}@media(max-width:700px){input,textarea,select{font-size:16px}.card h2{line-height:1.5}.card summary,button{min-height:42px}}
+[hidden]{display:none!important}.wrap{max-width:850px;padding-bottom:50px}.bar h1{font-size:23px}.bar{margin-bottom:0}.bar .filters{margin:0}.bar button,.filters button{flex:0 0 auto}#syncState{font-size:13px;margin:6px 0 15px}.filters{gap:6px}#settings{position:relative}#settings summary{padding:8px;cursor:pointer}#settings div{position:absolute;z-index:6;top:100%;right:0;background:white;box-shadow:0 4px 22px #173c2521;padding:8px;border-radius:12px;width:208px}#settings button{width:100%;margin:3px 0}
+#feed .row{border:1px solid var(--line);padding:16px 20px;text-align:left;display:block;width:100%;margin:10px 0;overflow-wrap:anywhere;border-radius:14px}.row small,.row strong,.row span{display:block}.row strong{font-size:18px;line-height:1.48;margin:5px 0}.row span{color:#52605b;font-size:15px;line-height:1.7}#branches button,.jump button{background:transparent;border:0;padding:6px 9px;color:#28634a}#branches button[aria-pressed=true]{background:#dcece4}#tabs{border-top:1px solid var(--line);padding-top:12px}.readerbar{display:flex;position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;gap:6px}.readerbar button:first-child{margin-right:auto;color:var(--green)}
+.card>section,.card>details{scroll-margin-top:90px;margin:20px 0}.card h2{font-size:25px;line-height:1.48;margin:10px 0}.card .example,.card .how{padding:15px 18px;border-radius:10px}.card .example{background:#fff8e9;border-left:3px solid #d49a42}.card .how{background:#edf6f0}.card .how ul{list-style:decimal}.card p,.card li{line-height:1.84}.card .jump{border-block:1px solid var(--line)}.card .link{display:block;text-align:left;margin:8px 0;max-width:100%;white-space:normal}#cardEntry .actions{position:sticky;bottom:0;background:white;padding:8px 0}#cardEditor{padding-bottom:0}.card details summary{color:#17634e}#count{color:var(--muted);font-size:14px}#feed{overflow-wrap:anywhere}
+@media(max-width:600px){.bar h1{font-size:18px}.bar .filters{gap:2px}.bar button,.filters button{padding:6px 9px;font-size:14px}.filters{gap:3px}.card h2{font-size:21px}.card .example,.card .how{padding:12px}.row strong{font-size:17px}#feed .row{padding:12px 15px}.readerbar button{font-size:14px}.wrap{padding:14px 12px 42px}}
+#cardEntry details{margin:14px 0}#cardEntry summary{font-weight:600}#cardEntry textarea{min-height:100px}.jump:empty{display:none}.card h3{font-size:17px;color:#165d44;margin-bottom:6px}.card .content+.content,.card .content+strong{margin-top:10px}.card strong{overflow-wrap:anywhere}.card .actions{margin-top:24px}.readerbar{flex-wrap:wrap}.card a{display:block;margin-top:10px;color:var(--green)}#settings[open]{z-index:8}#settings div{max-width:84vw}#settings{margin-left:auto}#cardEntry .actions{bottom:-1px}#cardEditor{scroll-padding-bottom:70px}.card li{margin:7px 0}#search{font-size:16px}
+</style></head><body>
 <main id="gate"><form id="unlock" class="lockbox"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 118 0v3"/></svg>
-<h1>私人知识库</h1><p class="muted">解锁后查看卡片和随手记。</p><label for="token">GitHub 私人访问令牌</label><input id="token" required type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fine-grained token">
+<h1>私人知识库</h1><p class="muted">解锁后查看你的创作笔记。</p><label for="token">GitHub 私人访问令牌</label><input id="token" required type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fine-grained token">
 <details><summary>仓库设置</summary><label for="owner">Owner</label><input id="owner" value="Kulerlj" required><label for="repo">Repo</label><input id="repo" value="kb-data" required><label for="branch">Branch</label><input id="branch" value="main" required></details>
 <button class="primary" id="enter">解锁进入</button><small>令牌保存在此浏览器。请仅授权私有数据仓库的 Contents 读写权限。</small><p id="gateError" role="alert" class="error"></p><button type="button" id="forget" hidden>清除本地密钥</button></form></main>
-<main id="desk" class="wrap" hidden><header class="bar"><h1>个人知识库</h1><div><button id="sync">刷新同步</button> <button id="lock">锁定 / 清除本地密钥</button></div></header>
-<p id="syncState" class="meta" role="status"></p><input id="search" type="search" placeholder="搜索标题、正文、标签…" aria-label="搜索"><nav id="categories" class="filters categories" aria-label="一级分类"></nav><nav id="branches" class="filters branches" aria-label="二级分支" hidden></nav><nav id="tabs" class="filters types" aria-label="内容类型"></nav><p id="count" class="meta"></p><p id="failure" role="alert" hidden></p><section id="feed"></section><button id="add" aria-label="新增随手记">＋</button></main>
-<dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><dialog id="cardEditor"><form id="cardEntry"><h2>编辑卡片</h2><label for="cardTitle">标题</label><input id="cardTitle" required><label for="cardCategory">一级大类</label><select id="cardCategory"></select><div id="cardSubField" hidden><label for="cardSubCategory">二级分支（可选）</label><select id="cardSubCategory"></select></div><label for="editcoreKnowledge">核心知识</label><textarea id="editcoreKnowledge"></textarea><label for="editthinking">思考过程</label><textarea id="editthinking"></textarea><label for="editprinciple">原理</label><textarea id="editprinciple"></textarea><label for="editexample">案例</label><textarea id="editexample"></textarea><label for="editlimitations">适用边界</label><textarea id="editlimitations"></textarea><label for="cardMemory">一句话记忆提示</label><textarea id="cardMemory"></textarea><label for="cardDo">推荐做法（每行一条）</label><textarea id="cardDo"></textarea><label for="cardDont">避免事项（每行一条）</label><textarea id="cardDont"></textarea><div id="cardTemplates"></div><label for="cardNote">备注（可选）</label><textarea id="cardNote"></textarea><p id="cardError" role="alert" class="error"></p><div class="actions"><button type="button" id="cardCancel">取消</button><button class="primary">保存卡片</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<main id="desk" class="wrap" hidden><header class="bar" id="topbar"><h1>假余 · 创作笔记</h1><div class="filters"><button id="create" class="primary">＋ 添加知识</button><details id="settings"><summary>管理</summary><div><button id="sync">刷新同步</button><button id="backup">导出备份</button><button id="lock">退出并清除本机密钥</button></div></details></div></header>
+<p id="syncState" class="meta" role="status"></p><div id="browse"><input id="search" type="search" placeholder="搜索笔记，例如「封烟 选题」" aria-label="搜索"><nav id="categories" class="filters categories" aria-label="一级分类"></nav><nav id="branches" class="filters branches" aria-label="二级分支" hidden></nav><nav id="tabs" class="filters types" aria-label="内容类型"></nav><p id="count" class="meta"></p></div><p id="failure" role="alert" hidden></p><section id="feed"></section><button hidden id="add" aria-label="新增随手记">＋</button></main>
+<dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><dialog id="cardEditor"><form id="cardEntry"><h2 id="editTitle">编辑卡片</h2><label for="cardTitle">标题</label><input id="cardTitle" required><label for="cardCategory">一级大类</label><select id="cardCategory"></select><div id="cardSubField" hidden><label for="cardSubCategory">二级分支（可选）</label><select id="cardSubCategory"></select></div><label for="editcoreKnowledge">核心知识</label><textarea id="editcoreKnowledge"></textarea><details id="extras"><summary>思考过程、原理与案例</summary><label for="editthinking">思考过程</label><textarea id="editthinking"></textarea><label for="editprinciple">原理</label><textarea id="editprinciple"></textarea><label for="editexample">案例</label><textarea id="editexample"></textarea><label for="editlimitations">适用边界</label><textarea id="editlimitations"></textarea></details><label for="cardDo">实际做法（每行一步）</label><textarea id="cardDo"></textarea><details id="additional"><summary>注意事项、模板与备注</summary><label for="cardDont">避免事项（每行一条）</label><textarea id="cardDont"></textarea><div id="cardTemplates"></div><label for="copyInput">可复制的模板（可选）</label><textarea id="copyInput"></textarea><label for="cardNote">备注（可选）</label><textarea id="cardNote"></textarea></details><p id="cardError" role="alert" class="error"></p><div class="actions"><button type="button" id="cardCancel">取消</button><button class="primary">保存卡片</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const key="kb.private.session.v1";
 const taxonomy={"视频创作学习":["选题与需求","标题与封面","文案与开头","剪辑与动画","运营与复盘"],"视频创作模板":["标题封面模板","开头互动句式","脚本分镜骨架","发布复盘清单"],"AI学习":["提示词与协作","工具与工作流","踩坑与边界"],"软件设计":["产品思路","界面与交互","协作与规范"]};
-const categoryNames=["全部",...Object.keys(taxonomy),"待整理"];
+const categoryNames=["全部",...Object.keys(taxonomy)];
 let session=null,cards=[],notes=[],tab="全部",category="全部",subCategory="",editing=null,pending=[],pendingCards=[],cardEditing=null,busy=false,timer;
 const cacheKey="kb.private.cache.v2";
 const openCards=new Set(),openSources=new Set();
@@ -61,14 +67,14 @@ async function unlock(e){e?.preventDefault();if(busy)return;$("gateError").textC
  const cached=JSON.parse(localStorage.getItem(cacheKey)||"null"),saved=JSON.parse(localStorage.getItem(key)||"null");
  if(cached&&cached.scope===scope(s)&&saved?.token===s.token&&Array.isArray(cached.cards)&&Array.isArray(cached.notes)&&Array.isArray(cached.pending)){cards=cached.cards;notes=cached.notes;pending=cached.pending;pendingCards=Array.isArray(cached.pendingCards)?cached.pendingCards:[];enter();void refresh();return;}
  setBusy(true);await privateOnly(s);const [c,n]=await Promise.all([readFile(s,"cards"),readFile(s,"notes")]);if(session!==s)return;
- const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[],[]);enter();setBusy(false);status("已同步云端");
+ const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[],[]);enter();setBusy(false);status("已同步云端");void refresh();
  }catch(e){if(session===s){$("gateError").textContent=e.message;session=null;}}finally{if(session===s&&$("desk").hidden||!session)setBusy(false);}
 }
-function lock(){
- if(pendingCount()&&!confirm("还有未同步的修改。清除本机密钥并放弃这些本地修改？"))return;
- session?.controller.abort();session=null;localStorage.removeItem(key);localStorage.removeItem(cacheKey);cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;openCards.clear();openSources.clear();tab="全部";category="全部";subCategory="";setBusy(false);
+function lock(force=false){force=force===true;
+ if(!force&&pendingCount()){failure("有待同步的修改。请先同步成功，再退出。");return}if(!force&&session&&!confirm("退出后下次需要重新输入令牌，确定退出？"))return;current=null;trail=[];view="全部";libraryTab="全部";stage="";
+ session?.controller.abort();session=null;if(!force){localStorage.removeItem(key);localStorage.removeItem(cacheKey);}cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;openCards.clear();openSources.clear();tab="全部";category="全部";subCategory="";setBusy(false);
  $("entry").reset();$("editor").close();clearCardEditor();$("cardEditor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
- for(const id of ["feed","categories","branches","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
+ for(const id of ["feed","tabs","categories","branches","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
 }
 async function refresh(){
  if(busy||!session)return;const s=session;setBusy(true);failure("");
@@ -83,24 +89,33 @@ async function refresh(){
  break;
  }
  await syncCards(s);
- }catch(e){if(session===s){status(e.cardConflict?"卡片存在同步冲突 · 本地修改已保留":"离线模式 · 本地缓存");if(e.cardConflict)failure(e.message);}}
+ }catch(e){if(session===s){status(e.cardConflict?"卡片存在同步冲突 · 本地修改已保留":"离线模式 · 本地缓存");if(e.cardConflict){failure(e.message);if(e.id&&cards.some(c=>c.id===e.id))$("failure").append(btn("两份都保留并同步",()=>keepBoth(e.id)))} else if(pendingCount())failure("修改还在本机，暂时没有同步到其他设备。"+e.message);}}
  finally{if(session===s){setBusy(false);status($("syncState").textContent);if(pendingCount()&&$("syncState").textContent==="待同步")setTimeout(()=>void refresh(),50);}}
 }
-function cardConflict(message){const e=new Error(message);e.cardConflict=true;return e;}
+function cardConflict(message,id){const e=new Error(message);e.id=id;e.cardConflict=true;return e;}
+function keepBoth(id){
+ const local=cards.find(c=>c.id===id)
+ if(!local||busy||!pendingCards.some(op=>op.id===id))return
+ const copy={...local,id:crypto.randomUUID(),title:local.title+"（本机副本）",archived:false}
+ const op={id:copy.id,create:copy,fields:{},templates:[]}
+ try{store([copy,...cards.filter(c=>c.id!==id)],notes,pending,[...pendingCards.filter(x=>x.id!==id),op])}catch{failure("本机空间不足，未作更改。");return}
+ if(current===id)current=copy.id;render();status("待同步");void refresh()
+}
 function applyCardPatches(rows,ops){
  const result=rows.map(card=>({...card}));
  for(const op of ops){
   const card=result.find(c=>c.id===op.id);
-  if(!card)throw cardConflict("云端卡片已不存在，修改仍保留在本机。");
-  for(const [k,v] of Object.entries(op.fields)){if(op.before&&JSON.stringify(card[k]??null)!==JSON.stringify(op.before[k])&&JSON.stringify(card[k])!==JSON.stringify(v))throw cardConflict("另一台设备也改了《"+card.title+"》。本机修改已保留，请先复制修改内容，再核对云端版本。")}
+  if(op.create){if(!card)result.unshift({...op.create});else if(JSON.stringify(card)!==JSON.stringify(op.create)&&!ops.some(x=>x!==op&&x.id===op.id))throw cardConflict("同一条新笔记已在其他设备修改，本机内容已保留。",op.id);continue}
+  if(!card)throw cardConflict("云端卡片已不存在，修改仍保留在本机。",op.id);
+  for(const [k,v] of Object.entries(op.fields)){if(op.before&&JSON.stringify(card[k]??null)!==JSON.stringify(op.before[k])&&JSON.stringify(card[k])!==JSON.stringify(v))throw cardConflict("另一台设备也改了《"+card.title+"》。可以把本机内容另存一篇，云端原文也会保留。",op.id)}
   Object.assign(card,op.fields);
   if(op.templates.length){
-   if(!Array.isArray(card.templates)||card.templates.length!==op.templateCount)throw cardConflict("云端模板数量已变化，修改仍保留在本机。");
+   if(!Array.isArray(card.templates)||card.templates.length!==op.templateCount)throw cardConflict("云端模板数量已变化，修改仍保留在本机。",op.id);
    card.templates=card.templates.map(t=>({...t}));
    for(const change of op.templates){
     const t=card.templates[change.index];
     for(const [key,value] of Object.entries(change.fields)){
-     if(t[key]!==change.before[key]&&t[key]!==value)throw cardConflict("云端同一模板已变更，修改仍保留在本机。");
+     if(t[key]!==change.before[key]&&t[key]!==value)throw cardConflict("云端同一模板已变更，修改仍保留在本机。",op.id);
      t[key]=value;
     }
    }
@@ -108,14 +123,70 @@ function applyCardPatches(rows,ops){
  }
  return result;
 }
+
+const inboxRef="?ref=dev%2Fknowledge-inbox"
+function importLite(doc,packet,name){
+ if(packet?.schema!=="kb-inbox/3"||packet.test!==false||packet.id+".json"!==name||packet.delivery!=="入库"||!Array.isArray(packet.items)||!packet.items.length)throw Error("格式不完整")
+ const rows=doc.cards.slice(),done=new Set(doc.processedLite||[])
+ if(done.has(name))return false
+ const allowed=["title","type","source","targetId","category","subCategory","coreKnowledge","thinking","principle","example","doPoints","copyText","defaultNote","reason"]
+ for(const [i,x] of packet.items.entries()){
+ if(!x||!["新增","补充","待确认"].includes(x.type)||!x.title?.trim()||!x.source?.trim()||!x.coreKnowledge?.trim()||Object.keys(x).some(k=>!allowed.includes(k)||(k==="doPoints"?!Array.isArray(x[k])||x[k].some(p=>typeof p!=="string"):typeof x[k]!=="string")))throw Error("内容不完整")
+ const matches=rows.filter(c=>norm(c.title)===norm(x.title))
+ const old=x.targetId?rows.find(c=>c.id===x.targetId):matches.length===1?matches[0]:null
+ const id=packet.id+"-"+i
+ if(rows.some(c=>c.id===id))throw Error("编号重复")
+ const {type,targetId,reason,title,source,category,subCategory,...fields}=x
+ const cat=Object.hasOwn(taxonomy,category)?category:suggest(title)?.category||"视频创作学习"
+ const sub=taxonomy[cat].includes(subCategory)?subCategory:taxonomy[cat].includes(suggest(title)?.subCategory)?suggest(title).subCategory:""
+ const src={ref:packet.id,text:source}
+ let doubt=type==="待确认"?reason||"这条内容需要你判断。":old?.archived?"这条笔记曾被你移入回收站。":old?.question?"之前有一条相似内容还没决定。":!old&&(type==="补充"||targetId||matches.length)?"无法确定应该补到哪篇笔记。":""
+ if(old&&!doubt){
+ const patch={}
+ for(const [key,value] of Object.entries(fields)){
+ if(!textOf(value).trim()||JSON.stringify(old[key])===JSON.stringify(value))continue
+ if(!textOf(old[key]).trim())patch[key]=value
+ else if(key==="doPoints"&&Array.isArray(old[key])&&value.every(v=>old[key].includes(v)))continue
+ else {doubt="旧笔记里已经有不同的说法。原文没改，这份新内容单独保留。";break}
+ }
+ if(!doubt){
+ if(!old.sources?.some(s=>s.text===source))patch.sources=[...(old.sources||[]),src]
+ rows[rows.indexOf(old)]={...old,...patch};continue
+ }
+ }
+ const card={id,title,category:cat,subCategory:sub,...fields,sources:[src]}
+ if(doubt)card.question={reason:doubt,targetId:old?.id||""}
+ rows.unshift(card)
+ }
+ done.add(name);doc.cards=rows;doc.processedLite=[...done];return true
+}
+async function collectLite(s,doc){
+ if(scope(s)!=="Kulerlj/kb-data/main")return {count:0,warning:""}
+ let count=0,warning=""
+ try{
+ const listing=await api(s,"/contents/inbox"+inboxRef)
+ const fresh=listing.filter(f=>f.type==="file"&&/^lite-[a-z0-9-]{3,90}\.json$/.test(f.name)&&!doc.processedLite?.includes(f.name))
+ for(const f of fresh){
+ if(session!==s)break
+ try{
+ const file=await api(s,"/contents/inbox/"+encodeURIComponent(f.name)+inboxRef)
+ if(file.sha!==f.sha||file.encoding!=="base64")throw Error()
+ if(importLite(doc,decode(file.content),f.name))count++
+ }catch{warning="有新资料未能读取，已留在收件箱。"}
+ }
+ }catch{warning="收件箱暂时无法读取，已有笔记不受影响。"}
+ return {count,warning}
+}
+
 async function syncCards(s){
  for(let attempt=0;attempt<4;attempt++){
   const {doc,sha}=await readFile(s,"cards");if(session!==s)return;
-  const batch=[...pendingCards],merged=applyCardPatches(doc.cards,batch);
-  if(batch.length){try{await api(s,"/contents/cards.json","PUT",{message:"Update cards",branch:s.branch,sha,content:encode({...doc,cards:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
+  const batch=[...pendingCards];doc.cards=applyCardPatches(doc.cards,batch);
+  const {count,warning}=await collectLite(s,doc);if(session!==s)return;const merged=doc.cards;
+  if(batch.length||count){try{await api(s,"/contents/cards.json","PUT",{message:"Update cards",branch:s.branch,sha,content:encode({...doc,cards:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
   if(session!==s)return;
   const sent=new Set(batch),remaining=pendingCards.filter(op=>!sent.has(op));
-  store(applyCardPatches(merged,remaining),notes,pending,remaining);render();status(pendingCount()?"待同步":"已同步云端");if(batch.length&&!pendingCount())toast("已同步云端");return;
+  store(applyCardPatches(merged,remaining),notes,pending,remaining);render();status(pendingCount()?"待同步":"已同步云端");if(warning)failure(warning);if(count)toast("已处理 "+count+" 份新资料"+(merged.some(c=>c.question&&!c.archived)?"，有内容待解决。":"。"));else if(batch.length&&!pendingCount())toast("已同步云端");return;
  }
 }
 const labels={coreKnowledge:"核心知识",thinking:"思考过程",principle:"原理",example:"案例",limitations:"适用边界",copyText:"可复制内容",ownSummary:"个人体会",aiSupplements:"AI 补充",unverifiedClaims:"待核实",resourceNote:"使用提示",dateMeta:"日期",statusText:"状态",kind:"分类",oralKeywords:"关键词",memoryHook:"记忆提示",doPoints:"推荐做法",dontPoints:"避免事项",defaultNote:"备注",details:"详情",steps:"步骤",antiPattern:"常见误区",aiTip:"AI 提示",sources:"来源",ref:"参考",text:"内容",templates:"模板",label:"名称",omitted:"省略内容"};
@@ -124,75 +195,167 @@ function valueNode(v){
  if(v&&typeof v==="object"){const block=el("div");for(const [k,value] of Object.entries(v)){if(value==null||value===""||Array.isArray(value)&&!value.length)continue;const p=el("section");p.append(el("strong",labels[k]||k),valueNode(value));block.append(p);}return block;}
  const p=el("p",null,"content");String(v??"").split("**").forEach((s,i)=>p.append(i%2?el("strong",s):document.createTextNode(s)));return p;
 }
-function showCard(id){category="全部";subCategory="";tab="全部";$("search").value="";render();const n=document.getElementById("card-"+id);if(n){openCards.add(String(id));n.querySelector(".card-expansion").open=true;n.focus();n.scrollIntoView({block:"start"});}else toast("未找到链接的卡片");}
 function classification(item){
  const name=Object.hasOwn(taxonomy,item.category)?item.category:"待整理";
  return {category:name,subCategory:taxonomy[name]?.includes(item.subCategory)?item.subCategory:""};
 }
 function filterButton(text,active,fn){const n=btn(text,fn);n.setAttribute("aria-pressed",String(active));return n;}
-function rememberDetails(details,ids,id){if(details.open)ids.add(id);else ids.delete(id);}
-function trackDetails(details,ids,id){details.open=ids.has(id);details.addEventListener("toggle",()=>{if(details.isConnected)rememberDetails(details,ids,id);});}
-function render(){
- // Snapshot live DOM before replacing it, including toggles whose events are still queued.
- for(const card of $("feed").querySelectorAll("[data-card-id]")){
-  const outer=card.querySelector(".card-expansion"),inner=card.querySelector(".source-expansion");
-  if(outer)rememberDetails(outer,openCards,card.dataset.cardId);
-  if(inner)rememberDetails(inner,openSources,card.dataset.cardId);
- }
- const records=[...notes.filter(n=>!n.deleted).map(item=>({item,kind:"随手记"})),...cards.map(item=>({item,kind:"正式卡片"}))];
- const selected=records.filter(r=>tab==="全部"||r.kind===tab);
- const query=$("search").value.trim().toLocaleLowerCase();
- const list=selected.filter(({item})=>{const c=classification(item);return (category==="全部"||c.category===category)&&(!subCategory||c.subCategory===subCategory)&&(!query||JSON.stringify({...item,...c,versions:undefined}).toLocaleLowerCase().includes(query));});
- $("categories").replaceChildren(...categoryNames.map(v=>filterButton(v,category===v,()=>{category=v;subCategory="";render();})));
- const branches=taxonomy[category]||[];
- $("branches").hidden=!branches.length;
- $("branches").replaceChildren(...branches.map(v=>filterButton(v,subCategory===v,()=>{subCategory=subCategory===v?"":v;render();})));
- $("tabs").replaceChildren(filterButton(tab==="随手记"?"退出随手记":"随手记模式",tab==="随手记",()=>{tab=tab==="随手记"?"全部":"随手记";render();}));
- $("count").textContent=list.length+" 条";const feed=$("feed");feed.replaceChildren();if(!list.length)feed.append(el("p","暂无符合条件的内容","empty"));
- for(const {item,kind} of list){
- const formal=kind==="正式卡片";const a=el("article",null,"card");a.tabIndex=-1;if(formal){a.id="card-"+item.id;a.dataset.cardId=String(item.id);}
- const c=classification(item);
- a.append(el("div",[kind,[c.category,c.subCategory].filter(Boolean).join(" / "),formal?item.kind:(item.updatedAt||"").replace("T"," ").slice(0,16)].filter(Boolean).join(" · "),"meta"));
- if(item.title)a.append(el("h2",item.title));if(!formal)a.append(el("p",item.body,"note-body"));else if(item.coreKnowledge||item.memoryHook)a.append(valueNode(item.coreKnowledge||item.memoryHook));
 
- if(formal){
- const d=el("details",null,"card-expansion");trackDetails(d,openCards,String(item.id));d.append(el("summary","展开卡片"));
- function section(key,value,parent=d){if(value==null||value===""||Array.isArray(value)&&!value.length||typeof value==="object"&&!Array.isArray(value)&&!Object.keys(value).length)return;const part=el("section");part.append(el("h3",labels[key]||key),valueNode(value));parent.append(part);}
- if(item.thinking){const t=el("details");t.append(el("summary","思考过程"),valueNode(item.thinking));d.append(t)}
- section("principle",item.principle);section("example",item.example);
- if(item.templates?.length){
-  const group=el("section");group.append(el("h3","模板"));
-  for(const t of item.templates){const part=el("section");part.append(el("strong",t.label),el("p",t.text,"content"),btn("一键复制",()=>copyTemplate(t.text),"tag"));group.append(part);}d.append(group);
+const textOf=v=>v==null?"":Array.isArray(v)?v.map(textOf).join(" "):typeof v==="object"?Object.values(v).map(textOf).join(" "):String(v).replaceAll("**","")
+const norm=v=>textOf(v).toLowerCase().replace(/[，。、！：？“”‘’《》【】\s()（）·\-]/g,"")
+const forms=c=>!!(c.templates?.length||c.copyText?.trim())
+const video=c=>c.category?.startsWith("视频")
+const synonyms=[["框架","大纲","结构"],["文案","口播","写稿"],["封标","封面","标题"],["开场","开头","片头"],["复盘","数据分析"],["选题","找题"],["剪辑","粗剪","剪片"],["封烟","烟雾弹"],["转型","换游戏"],["没动力","没热情","写不动"],["三号位","3号位"],["二号位","2号位"],["一号位","1号位"]]
+const firstChoice={框架:"pilot-structure",选题:"card-topic-4step",复盘:"card-video-post-review",剪辑:"card-video-editing-audio",封面:"card-title-cover-control",封烟:"video-archive-01",三号位:"video-archive-04",口播:"card-video-voiceover-flow",模板:"card-topic-templates",开头:"card-video-opening-retention",没灵感:"pilot-energy",gemini:"video-gemini-1227"}
+function terms(q){
+ const words=String(q).trim().toLowerCase().split(/[\s，、,]+/).map(norm).filter(Boolean)
+ return [...new Set(words.flatMap(w=>{
+ const found=synonyms.flat().filter(k=>w.includes(k))
+ if(found.length>1&&!w.replace(new RegExp(found.join("|"),"g"),"").replace(/如何|怎么|视频|的|做|和|写|设计|构建|好/g,""))return found
+ return [w.replace(/^(请问|我想学|怎样|如何|怎么|不知道|视频的|视频怎么)+/,"").replace(/^(搭建|搭|构建|写好|找)(?=框架|选题|文案|开头)/,"")||w]
+ }))]
+}
+function rank(c,words){
+ let intro=textOf(c.coreKnowledge||c.memoryHook||c.body||c.ownSummary)
+ let result={item:c,score:0,snippet:intro,source:false}
+ if(!words.length)return result
+ const fields=[[c.title,60],[c.titleAliases,32],[c.tags,21],[c.oralKeywords,34],[intro,27],[c.subCategory,19],[c.category,6],[c.templates,20],[c.copyText,18],[c.doPoints,18],[c.principle,16],[c.example,14],[c.thinking,12],[c.limitations,11],[c.resourceGroups,12],[c.dontPoints,10],[c.ownSummary,10],[c.resourceNote,10],[c.defaultNote,6],[c.sources,2],[c.details,2],[c.memoryHook,2],[c.aiSupplements,2],[c.unverifiedClaims,2]].map(([v,p])=>[textOf(v),norm(v),p])
+ for(let w of words){
+ let best=0,match="",term=w,where=0
+ for(let t of new Set([w,...(synonyms.find(s=>s.includes(w))||[])])){
+ for(let [raw,n,p] of fields)if(n.includes(t)){let points=t===w?p:p*.48;if(points>best){best=points;match=raw;term=t;where=p}}
  }
- section("实际做法",item.doPoints);section("dontPoints",item.dontPoints);
- section("limitations",item.limitations);section("ownSummary",item.ownSummary);
- if(item.copyText){section("copyText",item.copyText);d.append(btn("复制正文",()=>copyTemplate(item.copyText),"tag"))}
- for(const group of item.resourceGroups||[]){d.append(el("h3",group.group));for(const row of group.items||[]){let l=el("a",row.name);if(/^https:\/\//i.test(row.url)){l.href=row.url;l.target="_blank";l.rel="noopener noreferrer"}d.append(l,valueNode(row.note))}}
- section("resourceNote",item.resourceNote);
- const transcript=item.id==="video-gemini-1227";
- if(transcript)for(const row of item.sources||[]){const f=el("details");f.append(el("summary",row.ref),valueNode(row.text));d.append(f)}
- const sources=el("details",null,"source-expansion");trackDetails(sources,openSources,String(item.id));sources.append(el("summary","查看来源与原话"));for(const k of ["memoryHook","defaultNote","details","sources","omitted","aiSupplements","unverifiedClaims"])if(!(transcript&&k==="sources"))section(k,item[k],sources);d.append(sources);a.append(d);
- for(const link of item.backlinks||[])a.append(btn("↗ "+(cards.find(x=>x.id===link.targetId)?.title||link.label||"相关卡片"),()=>showCard(link.targetId),"link"));
- const actions=el("div",null,"actions");actions.append(btn("编辑卡片",()=>openCardEditor(item),"card-action"));a.append(actions);
- }else{const act=el("div",null,"actions");act.append(btn("编辑",()=>openEditor(item),"note-action"),btn("删除",()=>remove(item),"note-action delete"));a.append(act);}
- feed.append(a);}
- 
+ if(!best)return null
+ result.source ||= where===2
+ result.score+=best+(firstChoice[w]===c.id&&where>2?18:0)+(norm(c.title)===w?120:0)
+ if(where!==60&&where!==34&&where!==19&&where!==6&&!norm(intro).includes(w)){
+ let pos=match.toLowerCase().indexOf(term);if(pos>=0)result.snippet=(pos>24?"…":"")+match.slice(Math.max(0,pos-24))
+ }
+ }
+ return result
+}
+let current=null,trail=[],view="全部",stage="",libraryTab="全部"
+function showCard(id){
+ if(current===id)return
+ trail.push({current,y:window.scrollY||0,open:Array.from(document.querySelectorAll("#feed details")).map(x=>x.open)})
+ current=id;render();window.scrollTo(0,0)
+}
+function backToList(){
+ const state=trail.pop();current=state?.current||null;render()
+ if(state)document.querySelectorAll("#feed details").forEach((x,i)=>x.open=!!state.open[i])
+ window.scrollTo(0,state?.y||0)
+}
+document.addEventListener?.("click",e=>{if(!$("settings").contains(e.target)||e.target.tagName==="BUTTON")$("settings").open=false})
+function resetList(){current=null;trail=[];view="全部";stage="";libraryTab="全部";$("search").value="";render()}
+function visible(x){
+ if(libraryTab==="回收站"&&!x.archived)return false
+ if(libraryTab!=="回收站"&&(x.archived||!!x.question!==(libraryTab==="待解决")))return false
+ if(libraryTab==="常用模板"&&!forms(x)||libraryTab==="收藏"&&!x.favorite)return false
+ return (view==="全部"||view==="视频创作"&&video(x)||view===x.category)&&(!stage||stage===x.subCategory)
+}
+function locate(){
+ const words=terms($("search").value)
+ return cards.filter(visible).map(c=>rank(c,words)).filter(Boolean).sort((a,b)=>Number(a.source)-Number(b.source)||b.score-a.score)
+}
+function render(){
+ const feed=$("feed"),same=current&&feed.dataset.reader===current,opened=same?Array.from(feed.querySelectorAll("details"),d=>d.open):[],y=window.scrollY
+ feed.dataset.reader=current||"";feed.replaceChildren()
+ const chosen=cards.find(c=>c.id===current)
+ $("browse").hidden=!!chosen;$("topbar").hidden=!!chosen
+ if(chosen){readCard(chosen,feed);if(same){feed.querySelectorAll("details").forEach((d,i)=>d.open=!!opened[i]);window.scrollTo(0,y)}return}
+ current=null
+ const live=cards.filter(c=>!c.archived&&!c.question)
+ const sets=["全部","视频创作",...new Set(live.filter(c=>!video(c)&&c.category&&c.category!=="待整理").map(c=>c.category))]
+ $("categories").replaceChildren(...sets.map(k=>filterButton(k,view===k,()=>{view=k;stage="";render()})))
+ let branches=[...new Set(live.filter(c=>view==="视频创作"?video(c):view===c.category).map(c=>c.subCategory).filter(Boolean))]
+ $("branches").replaceChildren(...branches.map(k=>filterButton(k,k===stage,()=>{stage=k===stage?"":k;render()})))
+ $("branches").hidden=!branches.length
+ let tabs=["全部","常用模板","收藏"];if(cards.some(c=>c.question&&!c.archived))tabs.push("待解决");if(cards.some(c=>c.archived))tabs.push("回收站")
+ $("tabs").replaceChildren(...tabs.map(k=>filterButton(k==="全部"?"全部笔记":k,k===libraryTab,()=>{libraryTab=k;if(k==="待解决"||k==="回收站"){view="全部";stage="";$("search").value=""}render()})))
+ const list=locate();$("count").textContent=list.length+" 条"+(list.some(r=>r.source)?" · 资料中提到的排在末尾":"")
+ if(!list.length)feed.append(el("p",libraryTab==="收藏"?"在笔记中点收藏，常用的就会出现在这里。":"没找到匹配的笔记。","empty"),btn("查看全部",resetList))
+ for(const {item:c,snippet,source} of list){
+ let row=btn("",()=>showCard(c.id),"row");row.append(el("small",[c.favorite?"★":"",c.subCategory||c.category,source?"补充资料命中":""].filter(Boolean).join("  ")),el("strong",c.title))
+ let txt=snippet.replace(/\s+/g," ").trim()
+ if(txt)row.append(el("span",txt.slice(0,82)+(txt.length>82?"…":"")))
+ feed.append(row)
+ }
+ if(notes.some(n=>!n.deleted)&&libraryTab==="全部"&&view==="全部"){
+ const bank=el("details");bank.append(el("summary","以前的随手记"))
+ for(const n of notes.filter(n=>!n.deleted&&norm(n).includes(norm($("search").value))))bank.append(el("h3",n.title||"随手记"),valueNode(n.body),btn("编辑",()=>openEditor(n)))
+ feed.append(bank)
+ }
+}
+function patchCard(c,fields){
+ const op={id:c.id,fields,before:Object.fromEntries(Object.keys(fields).map(k=>[k,c[k]??null])),templates:[]}
+ try{store(applyCardPatches(cards,[op]),notes,pending,[...pendingCards,op]);status("待同步");return true}catch(e){failure(e.message);return false}
+}
+function readCard(c,feed){
+ const a=el("article",null,"card"),bar=el("div",null,"readerbar")
+ bar.append(btn(trail.length>1?"‹ 返回上篇":"‹ 返回列表",backToList),btn(c.favorite?"★ 已收藏":"☆ 收藏",()=>{if(patchCard(c,{favorite:!c.favorite})){render();void refresh()}}),btn("编辑",()=>openCardEditor(c)))
+ feed.append(bar,a);a.append(el("small",[c.category,c.subCategory].filter(Boolean).join(" / ")),el("h2",c.title))
+ if(c.question&&!c.archived){
+ const old=cards.find(x=>x.id===c.question.targetId&&!x.archived)
+ const question=el("section",null,"example");question.append(el("strong","待解决"),el("p",c.question.reason))
+ if(old)question.append(btn("查看已有笔记",()=>showCard(old.id)))
+ question.append(btn("保留为独立笔记",()=>{if(patchCard(c,{question:null})){libraryTab="全部";render();void refresh()}}));a.append(question)
+ }
+ if(c.coreKnowledge||c.memoryHook)a.append(valueNode(c.coreKnowledge||c.memoryHook))
+ const nav=el("div",null,"filters jump");a.append(nav)
+ function shortcut(title,node){nav.append(btn(title,()=>{if(node.tagName==="DETAILS")node.open=true;node.scrollIntoView({block:"start"})}))}
+ function group(title,rows,cls=""){
+ if(!rows.some(x=>textOf(x[1]).trim()))return null
+ const box=el("section",null,cls);box.append(el("h3",title))
+ for(const [name,v] of rows)if(textOf(v).trim()){if(name)box.append(el("strong",name));box.append(valueNode(v))}
+ return box
+ }
+ const how=group("实际做法",[["",c.doPoints],["注意",c.dontPoints]],"how")
+ const theory=group("原理与适用条件",[["",c.principle],["适用边界",c.limitations]])
+ const example=group("案例",[["",c.example]],"example")
+ if(how)shortcut("做法",how);if(theory)shortcut("原理",theory);if(example)shortcut("案例",example)
+ if(textOf(c.thinking).trim()){const d=el("details");d.append(el("summary","思考过程"),valueNode(c.thinking));shortcut("思考过程",d);a.append(d)}
+ const formsBox=el("section",null,"how")
+ for(let t of [...(c.templates||[]),...(c.copyText?[{label:"可复制内容",text:c.copyText}]:[])])formsBox.append(el("h3",t.label),valueNode(t.text),btn("复制",()=>copyTemplate(t.text)))
+ if(forms(c)){shortcut("模板",formsBox);if(libraryTab==="常用模板")a.append(formsBox)}
+ for(let n of [theory,example,how])if(n)a.append(n)
+ if(forms(c)&&libraryTab!=="常用模板")a.append(formsBox)
+ for(let g of c.resourceGroups||[]){a.append(el("h3",g.group));for(let x of g.items||[]){let l=el("a",x.name);if(/^https:\/\//i.test(x.url)){l.href=x.url;l.target="_blank";l.rel="noopener noreferrer"}a.append(l,valueNode(x.note))}}
+ if(c.resourceNote)a.append(valueNode(c.resourceNote))
+ const original=/原文[｜|]/.test(c.title)
+ if(original)for(const s of c.sources||[]){const d=el("details");d.append(el("summary",s.ref),valueNode(s.text));a.append(d)}
+ const supplement=el("details");supplement.append(el("summary","补充与来源"))
+ let count=0
+ for(const [k,name] of Object.entries({ownSummary:"个人体会",defaultNote:"备注",memoryHook:"原有背景",details:"补充说明",sources:"原始资料",omitted:"省略内容",aiSupplements:"AI 补充",unverifiedClaims:"待核实"})){
+ if(k==="sources"&&original||!textOf(c[k]).trim()||k==="memoryHook"&&!c.coreKnowledge)continue
+ supplement.append(el("h3",name),valueNode(c[k]));count++
+ }
+ if(count)a.append(supplement)
+ const related=[...new Set((c.backlinks||[]).map(l=>cards.find(x=>x.id===l.targetId&&!x.archived&&!x.question)))].filter(x=>x&&x.id!==c.id)
+ if(!related.length&&c.subCategory)related.push(...cards.filter(x=>!x.archived&&!x.question&&x.id!==c.id&&x.subCategory===c.subCategory).slice(0,3))
+ if(related.length)a.append(el("h3","相关笔记"))
+ const more=el("details");more.append(el("summary","更多相关笔记"))
+ related.forEach((x,i)=>(i<3?a:more).append(btn(x.title+" ↗",()=>showCard(x.id),"link")))
+ if(related.length>3)a.append(more)
+ const tools=el("div",null,"actions")
+ const body=[c.title,c.coreKnowledge,c.thinking,c.principle,c.example,c.doPoints,c.dontPoints,c.limitations,c.templates,c.copyText,c.resourceGroups,c.resourceNote,c.ownSummary].map(textOf).filter(Boolean).join("\n\n")
+ tools.append(btn("复制笔记",()=>copyTemplate(body)),btn("复制给 AI 修改",()=>copyTemplate("只改我指出的部分，保留依据、例外和原意，不编造经历。以下是笔记正文。\n"+body)),btn(c.archived?"恢复笔记":"移入回收站",()=>{if(!c.archived&&!confirm("移到回收站？以后可以恢复。"))return;if(patchCard(c,{archived:!c.archived})){backToList();void refresh()}}))
+ a.append(tools)
 }
 async function copyTemplate(text){try{await navigator.clipboard.writeText(text||"");toast("已复制");}catch{toast("复制失败，请长按模板正文复制");}}
 function cardBranches(value=""){const choices=taxonomy[$("cardCategory").value]||[];const select=$("cardSubCategory");select.replaceChildren(new Option("不选二级分支",""),...choices.map(v=>new Option(v,v)));select.value=choices.includes(value)?value:"";$("cardSubField").hidden=!choices.length;}
-const cardFields={coreKnowledge:"editcoreKnowledge",thinking:"editthinking",principle:"editprinciple",example:"editexample",limitations:"editlimitations",title:"cardTitle",memoryHook:"cardMemory",doPoints:"cardDo",dontPoints:"cardDont",defaultNote:"cardNote"};
+const cardFields={copyText:"copyInput",coreKnowledge:"editcoreKnowledge",thinking:"editthinking",principle:"editprinciple",example:"editexample",limitations:"editlimitations",title:"cardTitle",doPoints:"cardDo",dontPoints:"cardDont",defaultNote:"cardNote"};
 const fieldText=(card,key)=>Array.isArray(card[key])?card[key].join("\n"):String(card[key]??"");
 function clearCardEditor(){$("cardError").textContent="";$("cardEntry").reset();$("cardTemplates").replaceChildren();cardEditing=null;}
 function openCardEditor(card){
  if(!session)return;
- cardEditing=structuredClone(card);const c=classification(card);
+ manualCategory=false;cardEditing=structuredClone(card);$("editTitle").textContent=card.fresh?"添加知识":"编辑卡片";$("cardError").textContent="";const c=classification(card);
  $("cardCategory").value=c.category;cardBranches(c.subCategory);
  for(const [key,id] of Object.entries(cardFields))$(id).value=fieldText(card,key);
  const templates=$("cardTemplates");templates.replaceChildren();
  (card.templates||[]).forEach((t,index)=>{const part=el("section");const label=el("input");label.value=t.label??"";label.id="templateName"+index;
  const body=el("textarea");body.value=t.text??"";body.id="templateText"+index;
  const nameLabel=el("label","模板名称");nameLabel.htmlFor=label.id;const textLabel=el("label","模板正文");textLabel.htmlFor=body.id;part.append(nameLabel,label,textLabel,body);templates.append(part);});
- $("cardEditor").showModal();$("cardTitle").focus();
+ $("extras").open=!card.fresh;$("additional").open=!!forms(card);$("cardEditor").showModal();$("cardEditor").scrollTop=0;$("cardTitle").focus();
 }
 function submitCard(e){
  e.preventDefault();if(!session||!cardEditing)return;
@@ -208,11 +371,15 @@ function submitCard(e){
  (original.templates||[]).forEach((t,index)=>{const changes={},before={};
  for(const [key,prefix] of [["label","templateName"],["text","templateText"]]){const value=$(prefix+index).value;if(value!==String(t[key]??"")){changes[key]=value;before[key]=t[key];}}
  if(Object.keys(changes).length)templates.push({index,fields:changes,before});});
- if(!Object.keys(fields).length&&!templates.length){$("cardEditor").close();clearCardEditor();return;}
+ if(!original.fresh&&!Object.keys(fields).length&&!templates.length){$("cardEditor").close();clearCardEditor();return;}
  const op={id:original.id,before:Object.fromEntries(Object.keys(fields).map(k=>[k,original[k]??null])),fields,templates,templateCount:original.templates?.length||0};
+ if(original.fresh){
+ if(cards.some(c=>!c.archived&&norm(c.title)===norm(fields.title))&&!confirm("已有同名笔记，仍要另存一篇吗？"))return;
+ const {fresh,...base}=original;op.create={...base,cardType:"method",...fields};
+ }
  try{store(applyCardPatches(cards,[op]),notes,pending,[...pendingCards,op]);}
  catch(e){$("cardError").textContent=e.message;return;}
- $("cardEditor").close();clearCardEditor();category=nextCategory;subCategory=nextSub;tab="全部";$("search").value="";render();status("待同步");void refresh();
+ $("cardEditor").close();clearCardEditor();if(original.fresh){trail=[{current:null,y:0}];current=original.id;window.scrollTo(0,0)}render();status("待同步");void refresh();
 }
 function editorBranches(value=""){const choices=taxonomy[$("categoryInput").value]||[];const select=$("subCategoryInput");select.replaceChildren(new Option("不选二级分支",""),...choices.map(v=>new Option(v,v)));select.value=choices.includes(value)?value:"";$("subCategoryField").hidden=!choices.length;}
 function openEditor(note=null){
@@ -233,15 +400,23 @@ function queue(op){
  try{store(cards,apply(notes,[record]),next);render();status("待同步");void refresh();}
  catch(e){failure("本地存储空间不足，修改未保存："+e.message);if(op.after){openEditor(op.after);}}
 }
+$("create").onclick=()=>openCardEditor({fresh:true,id:crypto.randomUUID(),title:"",category:view==="全部"||view==="视频创作"?(taxonomy["视频创作模板"].includes(stage)?"视频创作模板":"视频创作学习"):view,subCategory:stage});
+$("backup").onclick=()=>{if(!session)return;const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,cards,notes,pending,pendingCards})],{type:"application/json"}));a.download="creation-backup-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 $("unlock").onsubmit=unlock;$("lock").onclick=lock;$("forget").onclick=lock;$("sync").onclick=refresh;$("add").onclick=()=>openEditor();$("search").oninput=render;$("entry").onsubmit=submit;$("cancel").onclick=()=>$("editor").close();
 $("categoryInput").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
 $("categoryInput").onchange=()=>editorBranches();
 $("cardCategory").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
-$("cardCategory").onchange=()=>cardBranches();$("cardEntry").onsubmit=submitCard;$("cardCancel").onclick=()=>{$("cardEditor").close();clearCardEditor();};$("cardEditor").addEventListener("cancel",clearCardEditor);
+let manualCategory=false;
+function suggest(title){
+ for(const [re,name,i] of [[/封面|标题|封标/,"视频创作学习",1],[/选题|需求分析/,"视频创作学习",0],[/文案|开头|口播|脚本|框架/,"视频创作学习",2],[/剪辑|动画|转场|字幕/,"视频创作学习",3],[/复盘|运营|转型/,"视频创作学习",4],[/界面|交互|按钮/,"软件设计",1],[/软件|功能|知识库/,"软件设计",0],[/提示词|协作/,"AI学习",0],[/ai|gpt|gemini|技能/i,"AI学习",1]])if(re.test(title))return {category:name,subCategory:taxonomy[name][i]}
+}
+$("cardTitle").oninput=()=>{if(!cardEditing?.fresh||manualCategory||view!=="全部")return;const c=suggest($("cardTitle").value)||cardEditing;$("cardCategory").value=c.category;cardBranches(c.subCategory)}
+$("cardSubCategory").onchange=()=>manualCategory=true;
+$("cardCategory").onchange=()=>{manualCategory=true;cardBranches()};$("cardEntry").onsubmit=submitCard;$("cardCancel").onclick=()=>{$("cardEditor").close();clearCardEditor();};$("cardEditor").addEventListener("cancel",clearCardEditor);
 window.addEventListener("online",()=>void refresh());
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
-window.addEventListener("pageshow",e=>{if(e.persisted&&!localStorage.getItem(key)&&session)lock();});
-window.addEventListener("storage",e=>{if((e.key===key||e.key===null)&&!e.newValue&&session){pending=[];pendingCards=[];lock();}});
+window.addEventListener("pageshow",e=>{if(e.persisted&&!localStorage.getItem(key)&&session)lock(true);});
+window.addEventListener("storage",e=>{if((e.key===key||e.key===null)&&!e.newValue&&session){pending=[];pendingCards=[];lock(true);}});
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.token){for(const id of ["owner","repo","branch","token"])$(id).value=saved[id];$("forget").hidden=false;void unlock();}}catch{$("gateError").textContent="请重新输入令牌解锁。";}
 
 </script></body></html>
