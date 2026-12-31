@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lTI70/UYa0DniNyjbQAt3YGiueVwZwRqW8kR7/aYip8='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J+iogWY9tbqRyOcXShAJjLpYOww8K6Vuos28k7qYxds='; style-src 'unsafe-inline'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="知识库"><meta name="theme-color" content="#f6f6f3"><title>私人知识库</title>
 <style>
-:root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary,#add{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}#add{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:max(20px,calc((100vw - 830px)/2));border-radius:50%;height:56px;width:56px;font-size:32px;line-height:1;box-shadow:0 5px 18px #163e2328}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
+:root{color-scheme:light;--bg:#f6f6f3;--surface:#fff;--line:#dedfd8;--ink:#1f2824;--muted:#626e66;--green:#187347;--soft:#eaf5ed;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:white;color:var(--ink)}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:#9ec9ac;color:var(--green)}button:focus-visible,a:focus-visible,input:focus,textarea:focus,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--green);color:white;border-color:var(--green)}input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;background:white}label{display:block;margin:12px 0 6px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}small,.muted,.meta{color:var(--muted)}#gate{min-height:100svh;display:grid;place-items:center;padding:20px}.lockbox,.card,dialog{background:white;border:1px solid var(--line);border-radius:15px}.lockbox{width:min(100%,400px);padding:30px}.lockbox .primary{width:100%;margin:18px 0 4px}.lockbox details{margin-top:16px}.lockbox h1{margin:8px 0}.lockbox svg{color:var(--green)}.error{color:#9a382e}.wrap{max-width:800px;margin:auto;padding:34px 20px 100px}.bar,.filters,.actions,.tags,.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:18px}.filters,.tags{margin:12px 0}.tag{padding:3px 9px;font-size:14px}.card{padding:19px 22px;margin:12px 0;scroll-margin:18px}.card:focus{outline:2px solid var(--green)}.card h2{font-size:21px}.card p,.content,.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.card details{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}.card section{margin:10px 0}.card h3{font-size:15px}.card ul{padding-left:22px;margin:4px 0}.meta{font-size:13px;margin:6px 0}.link{color:var(--green);margin:3px}.note-body{margin:10px 0}.actions{justify-content:flex-end}.actions .delete{color:#9a382e}dialog{width:min(94vw,520px);max-height:92dvh;padding:22px;color:var(--ink)}dialog::backdrop{background:#10241b55}textarea{min-height:150px;resize:vertical}summary{cursor:pointer;color:var(--green)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#284936;color:white;padding:8px 16px;border-radius:10px;z-index:5;max-width:78vw}#failure{padding:12px;background:#fff1ec;border-radius:8px}.empty{padding:25px 0;color:var(--muted)}@media(max-width:560px){.wrap{padding:18px 14px 95px}.card{padding:16px}.bar button{font-size:14px}.lockbox{padding:22px}.filters button{flex:1}.actions button{min-height:44px}}
 select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white;color:inherit}.branches button,.types button{font-size:14px;padding:5px 10px}.branches{padding:8px 0;border-bottom:1px solid var(--line)}.types{justify-content:flex-end}.classification{color:var(--green)}@media(max-width:560px){.categories button{flex:0 0 auto;min-height:40px}.branches button{flex:0 0 auto}.types button{flex:0 0 auto}}
 #cardEditor textarea{min-height:85px}#cardEditor .actions{position:sticky;bottom:0;background:white;padding:10px 0}#cardTemplates section{border-top:1px solid var(--line);margin-top:12px}.card details details{margin-top:16px}
 .card .content{white-space:pre-wrap;overflow-wrap:anywhere}.card details details{padding:8px 0}.card summary{cursor:pointer;line-height:1.65;padding:9px 0}.card a{color:#166041}.card section{overflow-wrap:anywhere}#cardEntry textarea{font-size:16px;min-height:92px}#cardEditor{max-height:92dvh;overflow:auto}@media(max-width:700px){input,textarea,select{font-size:16px}.card h2{line-height:1.5}.card summary,button{min-height:42px}}
@@ -63,17 +63,16 @@ body{font:16px/1.8 "Microsoft YaHei",sans-serif}
 <details><summary>仓库设置</summary><label for="owner">Owner</label><input id="owner" value="Kulerlj" required><label for="repo">Repo</label><input id="repo" value="kb-data" required><label for="branch">Branch</label><input id="branch" value="main" required></details>
 <button class="primary" id="enter">解锁进入</button><small>令牌保存在此浏览器。请仅授权私有数据仓库的 Contents 读写权限。</small><p id="gateError" role="alert" class="error"></p><button type="button" id="forget" hidden>清除本地密钥</button></form></main>
 <main id="desk" class="wrap" hidden><header class="bar" id="topbar"><h1>假余 · 创作笔记</h1><div class="filters"><button id="create" class="primary">＋ 添加知识</button><details id="settings"><summary>管理</summary><div><button id="inbox">查看待审候选</button><button id="sync">刷新同步</button><button id="backup">导出备份</button><button id="lock">退出并清除本机密钥</button></div></details></div></header>
-<p id="syncState" class="meta" role="status"></p><div id="browse"><input id="search" type="search" placeholder="搜索笔记，例如「封烟 选题」" aria-label="搜索"><nav id="categories" class="filters categories" aria-label="一级分类"></nav><nav id="branches" class="filters branches" aria-label="二级分支" hidden></nav><nav id="tabs" class="filters types" aria-label="内容类型"></nav><p id="count" class="meta"></p><div id="results"></div></div><p id="failure" role="alert" hidden></p><section id="feed"></section><button hidden id="add" aria-label="新增随手记">＋</button></main>
-<dialog id="candidateDialog" aria-labelledby="reviewTitle"><header><h3 id="reviewTitle">待审候选</h3><button id="closeCandidates">关闭</button></header><select id="filePick" aria-label="选择候选批次" hidden></select><div id="candidateBody"></div></dialog><dialog id="editor"><form id="entry"><h2 id="editorTitle">新增随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><dialog id="cardEditor"><form id="cardEntry"><h2 id="editTitle">编辑卡片</h2><label for="cardTitle">标题</label><input id="cardTitle" required><label for="cardCategory">一级大类</label><select id="cardCategory"></select><div id="cardSubField" hidden><label for="cardSubCategory">二级分支（可选）</label><select id="cardSubCategory"></select></div><label for="editcoreKnowledge">核心知识</label><textarea id="editcoreKnowledge"></textarea><details id="extras"><summary>思考过程、原理与案例</summary><label for="editthinking">思考过程</label><textarea id="editthinking"></textarea><label for="editprinciple">原理</label><textarea id="editprinciple"></textarea><label for="editexample">案例</label><textarea id="editexample"></textarea><label for="editlimitations">适用边界</label><textarea id="editlimitations"></textarea></details><label for="cardDo">实际做法（每行一步）</label><textarea id="cardDo"></textarea><details id="additional"><summary>注意事项、模板与备注</summary><label for="cardDont">避免事项（每行一条）</label><textarea id="cardDont"></textarea><div id="cardTemplates"></div><label for="copyInput">可复制的模板（可选）</label><textarea id="copyInput"></textarea><label for="cardNote">备注（可选）</label><textarea id="cardNote"></textarea></details><p id="cardError" role="alert" class="error"></p><div class="actions"><button type="button" id="cardCancel">取消</button><button class="primary">保存卡片</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<p id="syncState" class="meta" role="status"></p><div id="browse"><input id="search" type="search" placeholder="搜索笔记，例如「封烟 选题」" aria-label="搜索"><nav id="categories" class="filters categories" aria-label="一级分类"></nav><nav id="branches" class="filters branches" aria-label="二级分支" hidden></nav><nav id="tabs" class="filters types" aria-label="内容类型"></nav><p id="count" class="meta"></p><div id="results"></div></div><p id="failure" role="alert" hidden></p><section id="feed"></section></main>
+<dialog id="candidateDialog" aria-labelledby="reviewTitle"><header><h3 id="reviewTitle">待审候选</h3><button id="closeCandidates">关闭</button></header><select id="filePick" aria-label="选择候选批次" hidden></select><div id="candidateBody"></div></dialog><dialog id="editor"><form id="entry"><h2 id="editorTitle">编辑随手记</h2><label for="categoryInput">一级大类</label><select id="categoryInput"></select><div id="subCategoryField" hidden><label for="subCategoryInput">二级分支（可选）</label><select id="subCategoryInput"></select></div><label for="heading">标题（可选）</label><input id="heading"><label for="bodyText">正文</label><textarea id="bodyText" required placeholder="记下此刻的想法…"></textarea><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">保存</button></div></form></dialog><dialog id="cardEditor"><form id="cardEntry"><h2 id="editTitle">编辑卡片</h2><label for="cardTitle">标题</label><input id="cardTitle" required><label for="cardCategory">一级大类</label><select id="cardCategory"></select><div id="cardSubField" hidden><label for="cardSubCategory">二级分支（可选）</label><select id="cardSubCategory"></select></div><label for="editcoreKnowledge">核心知识</label><textarea id="editcoreKnowledge"></textarea><details id="extras"><summary>思考过程、原理与案例</summary><label for="editthinking">思考过程</label><textarea id="editthinking"></textarea><label for="editprinciple">原理</label><textarea id="editprinciple"></textarea><label for="editexample">案例</label><textarea id="editexample"></textarea><label for="editlimitations">适用边界</label><textarea id="editlimitations"></textarea></details><label for="cardDo">实际做法（每行一步）</label><textarea id="cardDo"></textarea><details id="additional"><summary>注意事项、模板与备注</summary><label for="cardDont">避免事项（每行一条）</label><textarea id="cardDont"></textarea><div id="cardTemplates"></div><label for="copyInput">可复制的模板（可选）</label><textarea id="copyInput"></textarea><label for="cardNote">备注（可选）</label><textarea id="cardNote"></textarea></details><p id="cardError" role="alert" class="error"></p><div class="actions"><button type="button" id="cardCancel">取消</button><button class="primary">保存卡片</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const key="kb.private.session.v1";
 const taxonomy={"视频创作学习":["选题与需求","标题与封面","文案与开头","剪辑与动画","运营与复盘"],"视频创作模板":["标题封面模板","开头互动句式","脚本分镜骨架","发布复盘清单"],"AI学习":["提示词与协作","工具与工作流","踩坑与边界"],"软件设计":["产品思路","界面与交互","协作与规范"]};
 const categoryNames=["全部",...Object.keys(taxonomy)];
-let session=null,cards=[],notes=[],tab="全部",category="全部",subCategory="",editing=null,pending=[],pendingCards=[],cardEditing=null,busy=false,timer;
+let session=null,cards=[],notes=[],editing=null,pending=[],pendingCards=[],cardEditing=null,busy=false,timer;
 const cacheKey="kb.private.cache.v2";
-const openCards=new Set(),openSources=new Set();
 const el=(name,text,cls)=>{const n=document.createElement(name);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 function btn(text,fn,cls){const n=el("button",text,cls);n.type="button";n.onclick=fn;return n;}
 function toast(msg){clearTimeout(timer);$("toast").textContent=msg;$("toast").hidden=false;timer=setTimeout(()=>$("toast").hidden=true,3000);}
@@ -107,24 +106,28 @@ function pendingCount(){return pending.length+new Set(pendingCards.map(op=>op.id
 function status(message){$("sync").textContent=pendingCount()?"待同步 ("+pendingCount()+")":"刷新同步";$("sync").classList.toggle("primary",pendingCount()>0);$("syncState").textContent=message;}
 function timestamp(n){const t=Date.parse(n.updatedAt);return Number.isFinite(t)?t:0;}
 function apply(rows,ops){const map=new Map(rows.map(n=>[n.id,n]));for(const op of ops){const current=map.get(op.id);if(!current||timestamp(op)>timestamp(current)||timestamp(op)===timestamp(current)&&(op.deleted&&!current.deleted||!!op.deleted===!!current.deleted&&JSON.stringify(op)>JSON.stringify(current)))map.set(op.id,op);}return [...map.values()].sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")));}
-function enter(){ $("token").value="";$("gate").hidden=true;$("desk").hidden=false;render();status("离线模式 · 本地缓存");}
+function enter(stateText="离线模式 · 本地缓存"){$("token").value="";$("gate").hidden=true;$("desk").hidden=false;render();status(stateText);}
 async function unlock(e){e?.preventDefault();if(busy)return;$("gateError").textContent="";
  const s={owner:$("owner").value.trim(),repo:$("repo").value.trim(),branch:$("branch").value.trim(),token:$("token").value.trim(),controller:new AbortController()};session=s;
+ let freshLogin=false;
  try{
  const cached=JSON.parse(localStorage.getItem(cacheKey)||"null"),saved=JSON.parse(localStorage.getItem(key)||"null");
  if(cached&&cached.scope===scope(s)&&saved?.token===s.token&&Array.isArray(cached.cards)&&Array.isArray(cached.notes)&&Array.isArray(cached.pending)){cards=cached.cards;notes=cached.notes;pending=cached.pending;pendingCards=Array.isArray(cached.pendingCards)?cached.pendingCards:[];enter();void refresh();return;}
- setBusy(true);await privateOnly(s);const [c,n]=await Promise.all([readFile(s,"cards"),readFile(s,"notes")]);if(session!==s)return;
- const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[],[]);enter();setBusy(false);status("已同步云端");void refresh();
- }catch(e){if(session===s){$("gateError").textContent=e.message;session=null;}}finally{if(session===s&&$("desk").hidden||!session)setBusy(false);}
+ freshLogin=true;setBusy(true);await privateOnly(s);const [c,n]=await Promise.all([readFile(s,"cards"),readFile(s,"notes")]);if(session!==s)return;
+ const {controller,...record}=s;localStorage.setItem(key,JSON.stringify(record));store(c.doc.cards,n.doc.notes,[],[]);
+ await syncCards(s,c,false);if(session!==s)return;
+ enter(pendingCount()?"待同步":"已同步云端");
+ }catch(e){if(session===s){$("gateError").textContent=e.message;session=null;}}finally{if(freshLogin&&session===s||!session)setBusy(false);}
 }
 function lock(force=false){force=force===true;
  if(!force&&pendingCount()){failure("有待同步的修改。请先同步成功，再退出。");return}if(!force&&session&&!confirm("退出后下次需要重新输入令牌，确定退出？"))return;current=null;trail=[];view="全部";libraryTab="全部";stage="";
- $("candidateDialog").close();session?.controller.abort();session=null;if(!force){localStorage.removeItem(key);localStorage.removeItem(cacheKey);}cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;openCards.clear();openSources.clear();tab="全部";category="全部";subCategory="";setBusy(false);
+ $("candidateDialog").close();session?.controller.abort();session=null;if(!force){localStorage.removeItem(key);localStorage.removeItem(cacheKey);}cards=[];notes=[];editing=null;pending=[];pendingCards=[];cardEditing=null;setBusy(false);
  $("entry").reset();$("editor").close();clearCardEditor();$("cardEditor").close();$("token").value="";$("search").value="";$("forget").hidden=true;$("desk").hidden=true;$("gate").hidden=false;
  for(const id of ["feed","results","tabs","categories","branches","count","gateError","toast","syncState"])$(id).replaceChildren();$("toast").hidden=true;failure("");$("token").focus();
 }
 async function refresh(){
  if(busy||!session)return;const s=session;setBusy(true);failure("");
+ let notesChanged=false,synced=false;
  try{
  await privateOnly(s);
  for(let attempt=0;attempt<4;attempt++){
@@ -132,12 +135,13 @@ async function refresh(){
  const batch=[...pending],merged=apply(doc.notes,batch);
  if(batch.length){try{await api(s,"/contents/notes.json","PUT",{message:"Sync notes",branch:s.branch,sha,content:encode({...doc,notes:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
  if(session!==s)return;
- const sent=new Set(batch);const remaining=pending.filter(n=>!sent.has(n));store(cards,apply(merged,remaining),remaining);render();status(pendingCount()?"待同步":"已同步云端");if(batch.length&&!pendingCount())toast("已同步云端");
+ const sent=new Set(batch);const remaining=pending.filter(n=>!sent.has(n));store(cards,apply(merged,remaining),remaining);notesChanged=true;if(batch.length&&!pendingCount())toast("已同步云端");
  break;
  }
  await syncCards(s);
- }catch(e){if(session===s){status(e.cardConflict?"卡片存在同步冲突 · 本地修改已保留":"离线模式 · 本地缓存");if(e.cardConflict){failure(e.message);if(e.id&&cards.some(c=>c.id===e.id))$("failure").append(btn("两份都保留并同步",()=>keepBoth(e.id)))} else if(pendingCount())failure("修改还在本机，暂时没有同步到其他设备。"+e.message);}}
- finally{if(session===s){setBusy(false);status($("syncState").textContent);if(pendingCount()&&$("syncState").textContent==="待同步")setTimeout(()=>void refresh(),50);}}
+ synced=true;
+ }catch(e){if(session===s){if(notesChanged)render();status(e.cardConflict?"卡片存在同步冲突 · 本地修改已保留":"离线模式 · 本地缓存");if(e.cardConflict){failure(e.message);if(e.id&&cards.some(c=>c.id===e.id))$("failure").append(btn("两份都保留并同步",()=>keepBoth(e.id)))} else if(pendingCount())failure("修改还在本机，暂时没有同步到其他设备。"+e.message);}}
+ finally{if(session===s){setBusy(false);if(synced&&pendingCount())void refresh();}}
 }
 function cardConflict(message,id){const e=new Error(message);e.id=id;e.cardConflict=true;return e;}
 function keepBoth(id){
@@ -154,15 +158,16 @@ function applyCardPatches(rows,ops){
   const card=result.find(c=>c.id===op.id);
   if(op.create){if(!card&&op.create.id?.startsWith("inbox/")&&result.some(x=>x.sources?.some(s=>s.ref===op.create.sources[0].ref)))throw cardConflict("该候选已在其他设备保存，可保留本机副本。",op.id);if(!card)result.unshift({...op.create});else if(JSON.stringify(card)!==JSON.stringify(op.create)&&!ops.some(x=>x!==op&&x.id===op.id))throw cardConflict("同一条新笔记已在其他设备修改，本机内容已保留。",op.id);continue}
   if(!card)throw cardConflict("云端卡片已不存在，修改仍保留在本机。",op.id);
-  for(const [k,v] of Object.entries(op.fields)){if(op.before&&JSON.stringify(card[k]??null)!==JSON.stringify(op.before[k])&&JSON.stringify(card[k])!==JSON.stringify(v))throw cardConflict("另一台设备也改了《"+card.title+"》。可以把本机内容另存一篇，云端原文也会保留。",op.id)}
+  for(const [k,v] of Object.entries(op.fields)){if(op.before&&JSON.stringify(card[k]??null)!==JSON.stringify(op.before[k]??null)&&JSON.stringify(card[k]??null)!==JSON.stringify(v??null))throw cardConflict("另一台设备也改了《"+card.title+"》。可以把本机内容另存一篇，云端原文也会保留。",op.id)}
   Object.assign(card,op.fields);
   if(op.templates.length){
    if(!Array.isArray(card.templates)||card.templates.length!==op.templateCount)throw cardConflict("云端模板数量已变化，修改仍保留在本机。",op.id);
    card.templates=card.templates.map(t=>({...t}));
    for(const change of op.templates){
     const t=card.templates[change.index];
+    if(!t)throw cardConflict("云端模板已变化，修改仍保留在本机。",op.id);
     for(const [key,value] of Object.entries(change.fields)){
-     if(t[key]!==change.before[key]&&t[key]!==value)throw cardConflict("云端同一模板已变更，修改仍保留在本机。",op.id);
+     if(String(t[key]??"")!==String(change.before[key]??"")&&String(t[key]??"")!==String(value??""))throw cardConflict("云端同一模板已变更，修改仍保留在本机。",op.id);
      t[key]=value;
     }
    }
@@ -225,15 +230,15 @@ async function collectLite(s,doc){
  return {count,warning}
 }
 
-async function syncCards(s){
+async function syncCards(s,initial=null,draw=true){
  for(let attempt=0;attempt<4;attempt++){
-  const {doc,sha}=await readFile(s,"cards");if(session!==s)return;
+  const {doc,sha}=attempt===0&&initial?initial:await readFile(s,"cards");if(session!==s)return;
   const batch=[...pendingCards];doc.cards=applyCardPatches(doc.cards,batch);
   const {count,warning}=await collectLite(s,doc);if(session!==s)return;const merged=doc.cards;
   if(batch.length||count){try{await api(s,"/contents/cards.json","PUT",{message:"Update cards",branch:s.branch,sha,content:encode({...doc,cards:merged})});}catch(e){if(e.status===409&&attempt<3)continue;throw e;}}
   if(session!==s)return;
   const sent=new Set(batch),remaining=pendingCards.filter(op=>!sent.has(op));
-  store(applyCardPatches(merged,remaining),notes,pending,remaining);render();status(pendingCount()?"待同步":"已同步云端");if(warning)failure(warning);if(count)toast("已处理 "+count+" 份新资料"+(merged.some(c=>c.question&&!c.archived)?"，有内容待解决。":"。"));else if(batch.length&&!pendingCount())toast("已同步云端");return;
+  store(applyCardPatches(merged,remaining),notes,pending,remaining);if(draw){render();status(pendingCount()?"待同步":"已同步云端");}if(warning)failure(warning);if(count)toast("已处理 "+count+" 份新资料"+(merged.some(c=>c.question&&!c.archived)?"，有内容待解决。":"。"));else if(batch.length&&!pendingCount())toast("已同步云端");return;
  }
 }
 const labels={coreKnowledge:"核心知识",thinking:"思考过程",principle:"原理",example:"案例",limitations:"适用边界",copyText:"可复制内容",ownSummary:"个人体会",aiSupplements:"AI 补充",unverifiedClaims:"待核实",resourceNote:"使用提示",dateMeta:"日期",statusText:"状态",kind:"分类",oralKeywords:"关键词",memoryHook:"记忆提示",doPoints:"推荐做法",dontPoints:"避免事项",defaultNote:"备注",details:"详情",steps:"步骤",antiPattern:"常见误区",aiTip:"AI 提示",sources:"来源",ref:"参考",text:"内容",templates:"模板",label:"名称",omitted:"省略内容"};
@@ -453,7 +458,7 @@ function previewPacket(packet,file){
  const card={...data,id:"inbox/"+ref,itemId:entry,title:x.title,category,subCategory,sources:[{ref,text:x.source}]}
  const keys=Object.keys(data).filter(k=>JSON.stringify(data[k])!==JSON.stringify(old?.[k]))
  if(old&&!keys.length&&old.sources?.some(s=>s.text===x.source))return {seen:old}
- const safe=x.type==="补充"&&old&&!old.archived&&!old.question&&old.title===x.title&&candidates.length===1&&(!x.targetId||x.targetId===old.id)&&keys.length&&keys.every(k=>!textOf(old[k]).trim()&&Object.hasOwn(x.before||{},k)&&JSON.stringify(x.before[k])===JSON.stringify(old[k]??null))
+ const safe=x.type==="补充"&&old&&!old.archived&&!old.question&&old.title===x.title&&candidates.length===1&&(!x.targetId||x.targetId===old.id)&&keys.length&&keys.every(k=>!textOf(old[k]).trim()&&Object.hasOwn(x.before||{},k)&&JSON.stringify(x.before[k]??null)===JSON.stringify(old[k]??null))
  const patch=safe?{...Object.fromEntries(keys.map(k=>[k,data[k]])),sources:[...(old.sources||[]),...card.sources]}:null
  return {card,old,patch,caution:!!old||candidates.length>0||x.type!=="新增"}
  }catch{return {invalid:true}}
@@ -534,11 +539,12 @@ function openCardEditor(card){
 function submitCard(e){
  e.preventDefault();if(!session||!cardEditing)return;
  const original=cardEditing,fields={},templates=[];
+ const rawTitle=$("cardTitle").value.trim();
+ if(!rawTitle){$("cardTitle").focus();return;}
  for(const [key,id] of Object.entries(cardFields)){
-  const raw=$(id).value;if(raw===fieldText(original,key))continue;
+  const raw=key==="title"?rawTitle:$(id).value;if(raw===fieldText(original,key))continue;
   fields[key]=["doPoints","dontPoints"].includes(key)?raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean):raw;
  }
- if(!$("cardTitle").value.trim()){$("cardTitle").focus();return;}
  const c=classification(original),nextCategory=$("cardCategory").value,nextSub=$("cardSubCategory").value;
  if(nextCategory!==c.category)fields.category=nextCategory;
  if(nextSub!==c.subCategory||nextCategory!==c.category)fields.subCategory=nextSub;
@@ -552,7 +558,7 @@ function submitCard(e){
  if(cards.some(c=>!c.archived&&norm(c.title)===norm(fields.title??original.title))&&!confirm("已有同名笔记，仍要另存一篇吗？"))return;
  const {fresh,...base}=original;op.create={cardType:"method",...base,...fields};
  if(templates.length){op.create.templates=structuredClone(base.templates);for(const change of templates)Object.assign(op.create.templates[change.index],change.fields)}
- }
+ }else if(fields.title!==undefined&&cards.some(c=>c.id!==original.id&&!c.archived&&norm(c.title)===norm(fields.title))&&!confirm("已有同名笔记，仍要改成这个标题吗？"))return;
  try{store(applyCardPatches(cards,[op]),notes,pending,[...pendingCards,op]);}
  catch(e){$("cardError").textContent=e.message;return;}
  $("cardEditor").close();clearCardEditor();if(original.fresh){if($("candidateDialog").open)$("candidateDialog").close();if(desktop()){view="全部";stage="";libraryTab="全部";$("search").value="";$("browse").scrollTop=0}trail=[{current:null,y:0}];current=original.id;window.scrollTo(0,0)}render();status("待同步");void refresh();
@@ -563,11 +569,10 @@ function openEditor(note=null){
  $("heading").value=note?.title||"";$("bodyText").value=note?.body||"";const c=classification(note||{});$("categoryInput").value=c.category;editorBranches(c.subCategory);
  $("editor").showModal();$("bodyText").focus();
 }
-function remove(note){if(session&&confirm("删除这条随手记？"))queue({before:structuredClone(note),after:null});}
 function submit(e){
  e.preventDefault();if(!session)return;const body=$("bodyText").value.trim();if(!body){$("bodyText").focus();return;}
  const now=new Date().toISOString(), after={...(editing||{id:crypto.randomUUID(),createdAt:now}),updatedAt:now,title:$("heading").value.trim(),body,tags:editing?.tags||[],category:$("categoryInput").value,subCategory:$("subCategoryInput").value};
- const before=editing;editing=null;$("editor").close();$("entry").reset();category=after.category;subCategory=after.subCategory;$("search").value="";queue({before,after});
+ const before=editing;editing=null;$("editor").close();$("entry").reset();$("search").value="";queue({before,after});
 }
 function queue(op){
  const now=new Date(Math.max(Date.now(),Date.parse(op.before?.updatedAt||0)+1||0)).toISOString();
@@ -578,7 +583,7 @@ function queue(op){
 }
 $("create").onclick=()=>openCardEditor({fresh:true,id:crypto.randomUUID(),title:"",category:view==="全部"||view==="视频创作"?(taxonomy["视频创作模板"].includes(stage)?"视频创作模板":"视频创作学习"):view,subCategory:stage});
 $("backup").onclick=()=>{if(!session)return;const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,cards,notes,pending,pendingCards})],{type:"application/json"}));a.download="creation-backup-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
-$("unlock").onsubmit=unlock;$("lock").onclick=lock;$("forget").onclick=lock;$("sync").onclick=refresh;$("add").onclick=()=>openEditor();$("search").oninput=refilter;$("entry").onsubmit=submit;$("cancel").onclick=()=>$("editor").close();
+$("unlock").onsubmit=unlock;$("lock").onclick=lock;$("forget").onclick=lock;$("sync").onclick=refresh;$("search").oninput=refilter;$("entry").onsubmit=submit;$("cancel").onclick=()=>$("editor").close();
 $("categoryInput").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
 $("categoryInput").onchange=()=>editorBranches();
 $("cardCategory").replaceChildren(...categoryNames.filter(v=>v!=="全部").map(v=>new Option(v,v)));
